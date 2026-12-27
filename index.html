@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f4f0e7" />
+  <title>Judy's 拾光旅冊｜行旅誌 V4.0 文青成書核心版</title>
+  <style>
+    :root {
+      --paper: #f4f0e7;
+      --paper2: #fbf9f3;
+      --ink: #263b43;
+      --muted: #77817c;
+      --green: #657b69;
+      --green2: #dce4d9;
+      --rust: #b66e55;
+      --rust2: #f0dfd5;
+      --line: #d9d4c8;
+      --gold: #b99b65;
+      --white: #fffdf8;
+      --shadow: 0 14px 40px #34443b12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding: 18px 24px 64px; }
+
+    /* 頂部品牌列 */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 6px 0 18px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brandmark {
+      width: 40px; height: 40px; border: 1px solid var(--green); border-radius: 50%;
+      display: grid; place-items: center; color: var(--green);
+      font-family: Georgia, "Noto Serif TC", serif; font-size: 20px;
+    }
+    .brandname { font-family: Georgia, "Noto Serif TC", serif; font-size: 20px; letter-spacing: 0.12em; color: var(--ink); }
+    .brandtag { font-size: 10px; color: var(--muted); letter-spacing: 0.18em; margin-top: 1px; }
+    .topright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .sync-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--paper2); border: 1px solid var(--line); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    /* 通用按鈕 */
+    .btn, .file-btn {
+      border: 1px solid var(--green); background: var(--green); color: #fff;
+      border-radius: 3px; padding: 8px 15px; font-size: 13px;
+      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+    }
+    .btn:hover, .file-btn:hover { opacity: 0.9; }
+    .btn.secondary, .file-btn.secondary { background: transparent; color: var(--green); border-color: var(--green); }
+    .btn.rust { background: var(--rust); border-color: var(--rust); color: #fff; }
+    .btn.ghost, .file-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.danger { background: #fdf0ee; color: #9c3b28; border-color: #e6c6bf; }
+    .btn.small, .file-btn.small { padding: 5px 10px; font-size: 12px; }
+    .btn.xs, .file-btn.xs { padding: 2px 7px; font-size: 11px; }
+    input[type="file"] { display: none; }
+
+    /* 首頁 Hero 與三欄書架 */
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; padding: 38px 0 32px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.22em; color: var(--rust); font-weight: 700; }
+    .hero h1 {
+      font-family: Georgia, "Noto Serif TC", serif;
+      font-size: clamp(32px, 4.8vw, 52px); line-height: 1.24; font-weight: 500;
+      letter-spacing: 0.04em; margin: 12px 0;
+    }
+    .hero p { line-height: 1.9; color: #5b6862; max-width: 500px; font-size: 14px; margin: 0 0 20px; }
+    .hero-art {
+      min-height: 240px; border-radius: 4px 76px 4px 4px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #dce4d9, #e8e1d1 58%, #d6c6ad); box-shadow: var(--shadow);
+    }
+    .hero-art:before {
+      content: ""; position: absolute; left: -5%; right: -5%; height: 145px; bottom: -14px;
+      background: #a9b7a5; clip-path: polygon(0 80%, 18% 30%, 35% 62%, 55% 8%, 76% 60%, 100% 20%, 100% 100%, 0 100%);
+    }
+    .hero-art:after {
+      content: ""; position: absolute; left: -5%; right: -5%; height: 96px; bottom: -14px;
+      background: #758b79; clip-path: polygon(0 60%, 20% 35%, 43% 70%, 64% 22%, 84% 55%, 100% 38%, 100% 100%, 0 100%); opacity: 0.82;
+    }
+    .sun { position: absolute; width: 68px; height: 68px; border-radius: 50%; background: #f4e5c8; right: 18%; top: 34px; box-shadow: 0 0 42px #fff4d4; }
+    .artlabel { position: absolute; z-index: 2; left: 22px; bottom: 18px; color: #fffdf4; font-family: Georgia, serif; letter-spacing: 0.16em; font-size: 10.5px; }
+
+    .sectionhead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+    .sectionhead h2 { font-family: Georgia, "Noto Serif TC", serif; font-size: 24px; font-weight: 500; margin: 0; }
+    .sectionhead span { font-size: 12px; color: var(--muted); }
+
+    .trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .trip {
+      background: var(--paper2); border: 1px solid var(--line); box-shadow: var(--shadow);
+      min-height: 255px; display: flex; flex-direction: column; position: relative; overflow: hidden;
+      transition: transform 0.18s ease;
+    }
+    .trip:hover { transform: translateY(-2px); }
+    .tripvisual { height: 118px; position: relative; background: linear-gradient(140deg, #d8e1d6, #b5c3b2); overflow: hidden; }
+    .tripvisual.winter { background: linear-gradient(140deg, #e5e8e6, #b3c4cf); }
+    .tripvisual.future { background: linear-gradient(140deg, #e8d9c9, #d3bba5); }
+    .tripvisual:before {
+      content: ""; position: absolute; inset: 22px -10px -2px; background: #879c87;
+      clip-path: polygon(0 85%, 25% 25%, 45% 66%, 67% 10%, 100% 75%, 100% 100%, 0 100%);
+    }
+    .tripvisual.winter:before { background: #8fa6b5; clip-path: polygon(0 75%, 28% 15%, 46% 62%, 67% 5%, 100% 80%, 100% 100%, 0 100%); }
+    .tripvisual.future:before { background: #b78f75; }
+    .tripvisual img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    .tripvisual small {
+      position: absolute; top: 13px; left: 15px; color: #fff; font-size: 10px; letter-spacing: 0.18em; z-index: 2;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    }
+    .tripbody { padding: 16px 18px 15px; display: flex; flex-direction: column; flex: 1; }
+    .trip-status { font-size: 10px; letter-spacing: 0.12em; color: var(--green); margin-bottom: 6px; }
+    .trip h3 { font-family: Georgia, "Noto Serif TC", serif; font-weight: 500; font-size: 19px; margin: 0 0 6px; }
+    .trip p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.65; }
+    .tripfoot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 14px; font-size: 11px; color: var(--muted); }
+    .open-link { border: 0; background: none; color: var(--rust); font-size: 12px; padding: 0; font-weight: 600; }
+
+    .lower { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 26px; }
+    .panel { background: var(--paper2); border: 1px solid var(--line); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .panel h2, .panel h3 { font-family: Georgia, "Noto Serif TC", serif; font-weight: 500; margin: 0 0 12px; }
+    .memoryline { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .memoryline time { font-size: 11px; color: var(--rust); letter-spacing: 0.08em; font-weight: 600; }
+    .memoryline strong { font-size: 13px; font-weight: 600; }
+    .memoryline p { margin: 3px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .quote { font-family: Georgia, "Noto Serif TC", serif; font-size: 19px; line-height: 1.7; color: var(--green); margin: 6px 0 14px; }
+    .smallnote { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+
+    /* 內頁標頭與頁籤 */
+    .viewhead { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin: 22px 0 14px; }
+    .viewhead-left { display: flex; align-items: flex-start; gap: 14px; }
+    .viewtitle { font-family: Georgia, "Noto Serif TC", serif; font-size: 28px; font-weight: 500; margin: 0; line-height: 1.25; }
+    .viewsub { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+    .tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 14px 0 18px; }
+    .tab {
+      border: 0; background: transparent; color: var(--muted); padding: 10px 13px;
+      font-size: 13px; border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--rust); border-color: var(--rust); font-weight: 600; }
+
+    .notice {
+      background: #f8f0e4; border-left: 3px solid var(--rust);
+      padding: 10px 14px; font-size: 12.5px; margin-bottom: 16px; white-space: pre-wrap;
+    }
+    .status-msg { padding: 9px 13px; font-size: 12.5px; background: var(--green2); color: var(--green); margin-top: 10px; display: none; }
+    .status-msg.show { display: block; }
+    .status-msg.err { background: #fbeae7; color: #9c3b28; }
+
+    /* 統計卡與表格 */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: var(--paper2); border: 1px solid var(--line); padding: 14px 16px; }
+    .stat-card .label { font-size: 11.5px; color: var(--muted); }
+    .stat-card .val { font-family: Georgia, serif; font-size: 23px; font-weight: 600; margin-top: 4px; color: var(--rust); }
+    .stat-card .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .tables-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: var(--paper2); }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #eee9de; font-weight: 600; white-space: nowrap; color: var(--ink); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* A5 跨頁卡片 */
+    .spread {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--paper2);
+      border: 1px solid var(--line); margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .page { padding: 18px 20px; min-height: 520px; display: flex; flex-direction: column; }
+    .page-left { border-right: 1px dashed #bfb7a7; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .badge { display: inline-block; background: var(--rust2); color: var(--rust); font-weight: 600; font-size: 11px; padding: 2px 9px; letter-spacing: 0.06em; }
+    .badge.sage { background: var(--green2); color: var(--green); }
+    .page h2 { font-family: Georgia, "Noto Serif TC", serif; margin: 2px 0; font-size: 18px; font-weight: 500; }
+    .poetic-quote { font-size: 11.5px; color: var(--rust); font-style: italic; margin: 2px 0 4px; }
+    .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .day-exp-pill { display: inline-block; padding: 3px 8px; background: var(--green2); color: var(--green); font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+
+    .sched-table { border: 1px solid var(--line); margin-bottom: 8px; }
+    .sched-table th { background: #ebe5d8; font-size: 11px; padding: 4px 5px; border-right: 1px solid var(--line); }
+    .sched-table td { font-size: 11px; padding: 4px 5px; border-right: 1px solid var(--line); white-space: pre-wrap; line-height: 1.38; }
+    .sched-table th:last-child, .sched-table td:last-child { border-right: none; }
+    .col-time { width: 17%; font-weight: 600; color: var(--green); }
+    .col-trans { width: 21%; }
+    .col-act { width: 34%; }
+    .col-note { width: 28%; color: var(--muted); }
+
+    .highlights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+    .hl-box { background: var(--white); border: 1px solid var(--line); border-left: 2.5px solid var(--green); padding: 5px 7px; font-size: 10.5px; line-height: 1.38; }
+    .hl-box.accent { border-left-color: var(--rust); }
+    .hl-box strong { display: block; font-size: 10px; color: var(--muted); }
+    .hl-text { white-space: pre-wrap; }
+    .linked-maps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+
+    .stamp-box {
+      border: 1.5px dashed #b9b0a2; padding: 10px; background: var(--white); color: var(--muted);
+      font-size: 11px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; min-height: 118px; margin: 8px 0;
+    }
+    .stamp-code { font-family: Georgia, serif; font-size: 16px; font-weight: 700; color: var(--rust); letter-spacing: 0.08em; margin-bottom: 2px; }
+    .photo-section { margin: 4px 0 8px; border: 1px solid var(--line); padding: 8px; background: var(--white); }
+    .photo-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+    .photo-item { border: 1.5px solid var(--line); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+    .photo-item.selected { border-color: var(--rust); box-shadow: 0 0 0 1px var(--rust); }
+    .photo-item img { width: 100%; height: 66px; object-fit: cover; display: block; cursor: pointer; }
+    .photo-actions { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px; gap: 3px; background: #fff; }
+
+    .ticket-box {
+      border: 1.5px dashed #b9b0a2; padding: 7px 10px; background: var(--white); color: var(--muted);
+      font-size: 11px; text-align: center; min-height: 58px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 8px;
+    }
+    .diary-lines { margin-top: auto; }
+    .diary-lines .lbl { font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
+    .diary-line { border-bottom: 1px solid #ccc4b6; height: 19px; }
+
+    /* 地圖庫、行李、溝通卡 */
+    .maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .map-card { background: var(--paper2); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
+    .map-card img { width: 100%; height: 160px; object-fit: cover; border: 1px solid var(--line); cursor: pointer; }
+    .map-card .map-text { font-size: 12px; color: var(--muted); white-space: pre-wrap; background: var(--white); padding: 8px; border: 1px solid var(--line); }
+
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; margin-top: 12px; }
+    .check-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); background: var(--white); font-size: 13px; }
+    .check-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--green); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .jp-card { background: var(--paper2); border: 1px solid var(--line); padding: 18px; box-shadow: var(--shadow); }
+    .jp-card .cat { font-size: 11px; color: var(--rust); font-weight: 700; letter-spacing: 0.08em; }
+    .jp-card .zh { font-size: 14px; font-weight: 600; margin: 5px 0 8px; }
+    .jp-card .jp { font-size: 17px; line-height: 1.5; color: var(--ink); cursor: pointer; }
+    .jp-card .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 11px; color: var(--muted); }
+
+    /* Modal 彈窗 */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(38,59,67,0.48); z-index: 900; padding: 18px; align-items: center; justify-content: center; overflow-y: auto; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--paper2); border: 1px solid var(--line); padding: 24px; width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.22); }
+    .modal-box h3 { font-family: Georgia, "Noto Serif TC", serif; font-weight: 500; font-size: 21px; margin: 0 0 14px; }
+    .row-editor { display: grid; grid-template-columns: 1fr 1.2fr 1.5fr 1.4fr auto; gap: 6px; margin-bottom: 8px; align-items: start; }
+    .row-editor input, .row-editor textarea { margin-bottom: 0; padding: 6px 8px; font-size: 12.5px; }
+    .row-editor textarea { min-height: 54px; resize: vertical; }
+
+    #jpModal, #imgZoomModal { display: none; position: fixed; inset: 0; background: rgba(244,240,231,0.98); z-index: 999; padding: 24px; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    #jpModal.open, #imgZoomModal.open { display: flex; }
+    #jpModal .big-jp { font-size: clamp(26px, 6vw, 46px); font-weight: 700; line-height: 1.45; max-width: 820px; color: var(--ink); }
+    #jpModal .big-zh { font-size: 17px; color: var(--muted); margin-top: 18px; }
+    #imgZoomModal img { max-width: 96vw; max-height: 82vh; object-fit: contain; border: 1px solid var(--line); box-shadow: var(--shadow); }
+
+    input[type="text"], input[type="url"], input[type="date"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 2px;
+      background: var(--white); color: var(--ink); margin-bottom: 10px; font-size: 13px;
+    }
+    textarea { min-height: 70px; }
+    label.field { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+
+    .footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 10.5px; letter-spacing: 0.12em; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; font-size: 12.5px; z-index: 1000; box-shadow: var(--shadow); }
+
+    #printBook { display: none; }
+
+    @media (max-width: 820px) {
+      .shell { padding: 12px 14px 48px; }
+      .hero { grid-template-columns: 1fr; padding: 24px 0; }
+      .hero-art { min-height: 175px; }
+      .trips { grid-template-columns: 1fr; }
+      .lower { grid-template-columns: 1fr; }
+      .spread { grid-template-columns: 1fr; }
+      .page-left { border-right: none; border-bottom: 1px dashed var(--line); }
+      .page { min-height: auto; }
+      .row-editor { grid-template-columns: 1fr; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+      .tabs { overflow-x: auto; flex-wrap: nowrap; }
+      .tab { white-space: nowrap; padding: 9px 11px; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 5mm; }
+      body { background: #fff; }
+      .shell, .no-print, .modal-bg, #jpModal, #imgZoomModal, .toast { display: none !important; }
+      #printBook { display: block !important; }
+      .p-spread {
+        display: grid; grid-template-columns: 1fr 1fr; width: 287mm; height: 199mm;
+        border: 1px solid #d5cec2; page-break-after: always; break-after: page; overflow: hidden;
+      }
+      .p-page { padding: 10mm 12mm; height: 199mm; display: flex; flex-direction: column; overflow: hidden; }
+      .p-left { border-right: 1px dashed #aaa; }
+      .p-cover { align-items: center; justify-content: center; text-align: center; background: #faf7f2; }
+      .p-cover img { max-width: 100%; max-height: 92mm; object-fit: cover; margin: 8mm 0; border: 1px solid #ddd; }
+      .p-cover h1 { font-family: Georgia, "Noto Serif TC", serif; font-size: 24px; margin: 4px 0; letter-spacing: 0.08em; color: #263b43; }
+      .p-cover .sub { font-size: 13px; color: #b66e55; margin-bottom: 8px; }
+      .p-toc-list { list-style: none; padding: 0; margin: 6px 0; font-size: 11px; }
+      .p-toc-list li { display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding: 3px 0; }
+      .p-epilogue { font-size: 11.5px; line-height: 1.75; white-space: pre-wrap; color: #333; margin-top: 8px; }
+      .p-free-stamp { flex: 1; border: 1.5px dashed #bbb; margin-top: 6px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 11px; }
+      .p-sched-table th, .p-sched-table td { font-size: 9.5px; padding: 2.5px 4px; border: 1px solid #ddd; }
+      .p-hl-box { font-size: 9px; padding: 3px 5px; border: 1px solid #ddd; border-left: 2px solid #657b69; margin-top: 3px; }
+      .p-photo-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin: 4px 0; }
+      .p-photo-row img { width: 100%; height: 32mm; object-fit: cover; border: 1px solid #ddd; }
+      .p-map-img { max-width: 100%; max-height: 115mm; object-fit: contain; border: 1px solid #ddd; margin: 6px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="shell no-print">
+  <header class="topbar">
+    <div class="brand" onclick="showHome()">
+      <div class="brandmark">旅</div>
+      <div>
+        <div class="brandname" id="centerNameDisplay">Judy's 拾光旅冊</div>
+        <div class="brandtag">A JOURNAL OF JOURNEYS</div>
+      </div>
+    </div>
+    <div class="topright">
+      <span class="sync-pill"><i class="dot"></i> 本機私密儲存・零個資寫死</span>
+      <button class="btn ghost small" onclick="openBackupModal()">設定 / 備份</button>
+    </div>
+  </header>
+
+  <!-- 視圖 1：文青書架首頁 -->
+  <main id="homeView">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">TRAVEL COLLECTION · 個人旅行典藏</div>
+        <h1>每一次出發，<br>都是生活的新一頁。</h1>
+        <p>這裡收好行程、車票、照片、地圖與花費，也收好那些當時沒說出口的心情。旅程結束了，故事還可以慢慢寫成一本 A5 旅行書。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" onclick="openNewTripModal()">＋ 建立一趟新旅行</button>
+          <label class="file-btn secondary">
+            匯入旅程 / 還原 (.json)
+            <input type="file" accept=".json,application/json" onchange="importFullBackup(this.files[0]); this.value='';" />
+          </label>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="sun"></div>
+        <div class="artlabel">THE WORLD IS A BOOK · KEEP TURNING PAGES</div>
+      </div>
+    </section>
+
+    <div class="sectionhead">
+      <h2>我的旅行收藏</h2>
+      <span>每一趟旅程，都是一本獨立的書</span>
+    </div>
+    <section class="trips" id="bookshelfGrid"></section>
+
+    <section class="lower">
+      <div class="panel">
+        <h3>旅行不只發生在路上</h3>
+        <div class="memoryline"><time>出發之前</time><div><strong>把不安，整理成準備</strong><p>交通時刻表、住宿、提醒與日文溝通卡，讓每一步都有依據。</p></div></div>
+        <div class="memoryline"><time>正在旅途</time><div><strong>把當下，留在手邊</strong><p>手機隨手查路記帳；現場用單張 A6 厚紙卡蓋章，輕便又有儀式感。</p></div></div>
+        <div class="memoryline"><time>回家以後</time><div><strong>把片段，編成一本書</strong><p>自動組裝封面、目錄、鳥瞰總表、每日 A5 跨頁、地圖、跋與封底。</p></div></div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">A NOTE TO YOURSELF</div>
+        <div class="quote">「有些風景，當下看見；<br>有些意義，要回家以後才懂。」</div>
+        <p class="smallnote">本系統為純空白零個資範本，所有資料皆只存在妳的裝置瀏覽器裡（<code>localStorage</code>）。建議定期匯出 <b>.json</b> 備份檔存入自己的雲端硬碟；若要分享給家人，可用「純行程分享檔」功能。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 視圖 2：單本旅行誌內頁（V3.4 完整核心） -->
+  <main id="tripView" class="hidden">
+    <div class="viewhead">
+      <div class="viewhead-left">
+        <button class="btn ghost small" onclick="showHome()">← 旅行收藏</button>
+        <div>
+          <h2 class="viewtitle" id="tripInfoTitle"></h2>
+          <div class="viewsub" id="tripInfoMeta"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn secondary small" onclick="openEditTripModal()">編輯書名 / 提醒</button>
+        <button class="btn rust small" onclick="prepareAndPrint()">列印 A5 完整成書</button>
+      </div>
+    </div>
+
+    <div id="reminderBanner" class="notice" style="display:none;"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="itinerary" onclick="openTab('itinerary')">A5 跨頁 & 照片</button>
+      <button class="tab" data-tab="overview" onclick="openTab('overview')">鳥瞰總表</button>
+      <button class="tab" data-tab="maps" onclick="openTab('maps')">地圖 / 時刻表</button>
+      <button class="tab" data-tab="book" onclick="openTab('book')">封面 / 跋 / 封底</button>
+      <button class="tab" data-tab="expenses" onclick="openTab('expenses')">旅費帳本</button>
+      <button class="tab" data-tab="packing" onclick="openTab('packing')">行前準備</button>
+      <button class="tab" data-tab="jpcards" onclick="openTab('jpcards')">語言溝通卡</button>
+      <button class="tab" data-tab="diary" onclick="openTab('diary')">旅記 & 收藏</button>
+    </div>
+
+    <section id="tab-itinerary" class="tab-section"></section>
+
+    <section id="tab-overview" class="tab-section hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 6px;">全行程總表（鳥瞰頁）</h3>
+        <p class="smallnote" style="margin:0 0 12px;">自動濃縮每一天的詩意標題、住宿與重點行程，列印時也會自動收錄在目錄之後。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>天數</th><th>日期</th><th>詩意日標題</th><th>住宿</th><th>行程摘要</th></tr></thead>
+            <tbody id="overviewRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-maps" class="tab-section hidden">
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3 style="margin:0 0 4px;">公用地圖 & 交通時刻表專區</h3>
+          <p class="smallnote" style="margin:0;">保留高解析度（寬度上限 1200px）避免放大模糊；新增後可在每天編輯視窗裡勾選關聯。</p>
+        </div>
+        <button class="btn small" onclick="openMapModal()">＋ 新增地圖 / 時刻表</button>
+      </div>
+      <div class="maps-grid" id="mapsContainer"></div>
+    </section>
+
+    <section id="tab-book" class="tab-section hidden">
+      <div class="tables-2col">
+        <div class="panel" style="margin:0;">
+          <h3>封面 & 封底設定</h3>
+          <label class="field">主書名</label><input type="text" id="bTitle" placeholder="例如：春日飛驒物語" />
+          <label class="field">副標題（一句話註解）</label><input type="text" id="bSub" placeholder="例如：在櫻雪與老街之間，慢慢走一段" />
+          <label class="field">署名</label><input type="text" id="bAuthor" placeholder="例如：Judy Kuo" />
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;">
+            <label class="file-btn secondary small">上傳封面照片<input type="file" accept="image/*" onchange="uploadBookPhoto('cover', this.files[0]); this.value='';" /></label>
+            <label class="file-btn secondary small">上傳封底照片<input type="file" accept="image/*" onchange="uploadBookPhoto('back', this.files[0]); this.value='';" /></label>
+          </div>
+          <div id="bookPhotosPreview" style="display:flex;gap:10px;margin-bottom:10px;"></div>
+          <button class="btn" onclick="saveBookMeta()">儲存封面設定</button>
+        </div>
+        <div class="panel" style="margin:0;">
+          <h3>跋（後記 / 旅行心得）</h3>
+          <p class="smallnote" style="margin:0 0 8px;">寫下出發前的心情或回國後的總結，列印 A5 完整成書時會獨立成一頁散文頁。</p>
+          <label class="field">後記標題</label><input type="text" id="bEpiTitle" placeholder="例如：跋 — 初雪前的光" />
+          <label class="field">文章內容</label><textarea id="bEpiText" style="min-height:190px;"></textarea>
+          <button class="btn" onclick="saveBookMeta()">儲存後記</button>
+          <span id="bookStatus" style="font-size:12px;color:var(--green);margin-left:8px;"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-expenses" class="tab-section hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 6px;">刷刷存在感｜13 欄 Excel / CSV 記帳統計</h3>
+        <p class="smallnote" style="margin:0 0 12px;">支援 Google 試算表匯出格式（<code>匯出_expenses</code>），自動對應 <b>行前、D1～Dn、回國後</b>。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <label class="file-btn rust">
+            匯入 Excel (.xlsx) 或 CSV
+            <input type="file" id="expenseFileInput" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" />
+          </label>
+          <button class="btn secondary" onclick="exportTripExpenseCSV()">匯出本趟記帳 CSV</button>
+          <button class="btn danger" onclick="clearTripExpenses()">清除本趟記帳資料</button>
+        </div>
+        <div id="importMsg" class="status-msg"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">台幣總支出 (TWD)</div><div class="val" id="totalTwd">NT$ 0</div><div class="sub" id="totalCount">共 0 筆紀錄</div></div>
+        <div class="stat-card"><div class="label">日幣原始總額 (JPY)</div><div class="val" id="totalJpy">¥0</div><div class="sub">現金 / IC卡 / 信用卡</div></div>
+        <div class="stat-card"><div class="label">付款人 1</div><div class="val" id="p1Twd">NT$ 0</div><div class="sub" id="p1Count">0 筆</div></div>
+        <div class="stat-card"><div class="label">付款人 2</div><div class="val" id="p2Twd">NT$ 0</div><div class="sub" id="p2Count">0 筆</div></div>
+      </div>
+      <div class="tables-2col">
+        <div class="panel" style="margin:0;"><h3>期間統計</h3><div class="table-wrap"><table><thead><tr><th>期間</th><th class="num">台幣支出</th><th class="num">筆數</th></tr></thead><tbody id="periodRows"></tbody></table></div></div>
+        <div class="panel" style="margin:0;"><h3>類別統計</h3><div class="table-wrap"><table><thead><tr><th>類別</th><th class="num">台幣支出</th><th class="num">筆數</th></tr></thead><tbody id="categoryRows"></tbody></table></div></div>
+      </div>
+      <div class="panel"><h3>匯入明細</h3><div class="table-wrap"><table><thead><tr><th>日期</th><th>期間</th><th>類別</th><th>付款人</th><th>方式</th><th>幣別</th><th class="num">原始金額</th><th class="num">台幣金額</th><th>備註</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+    </section>
+
+    <section id="tab-packing" class="tab-section hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 6px;">行前準備清單</h3>
+        <p class="smallnote" style="margin:0 0 12px;">提醒：<b>備用鋰電池／行動電源</b>僅限隨身手提上機，不可託運。</p>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="newPackItem" placeholder="新增物品（例如：御朱印帳、單張厚紙卡）" style="margin:0;flex:1;" />
+          <button class="btn" onclick="addPackItem()">＋ 新增</button>
+        </div>
+        <div class="checklist-grid" id="packingContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-jpcards" class="tab-section hidden">
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span class="smallnote">點擊外文文字即可<b>全螢幕大字顯示</b>。</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn secondary small" onclick="addTemplatePhrases()">＋ 一鍵加入 6 張常用日文模板</button>
+          <button class="btn small" onclick="openPhraseModal()">＋ 新增自訂字卡</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="jpCardsContainer"></div>
+    </section>
+
+    <section id="tab-diary" class="tab-section hidden">
+      <div class="tables-2col">
+        <div class="panel" style="margin:0;">
+          <h3>旅記點滴（每日日記）</h3>
+          <label class="field">選擇天數</label><select id="diaryDay" onchange="loadDiaryText()"></select>
+          <label class="field">今天的紀錄</label><textarea id="diaryText" style="min-height:110px;"></textarea>
+          <button class="btn" onclick="saveDiary()">保存日記</button>
+          <span id="diaryStatus" style="font-size:12px;color:var(--green);margin-left:8px;"></span>
+        </div>
+        <div class="panel" style="margin:0;">
+          <h3>新增實體收藏紀錄（到此一遊）</h3>
+          <label class="field">短編號</label><input type="text" id="collectCode" placeholder="例如 D2-01" />
+          <label class="field">收藏名稱</label><input type="text" id="collectName" placeholder="例如 車站紀念章 / 御朱印" />
+          <label class="field">備註</label><textarea id="collectNote" placeholder="取得地點、保存提醒"></textarea>
+          <button class="btn" onclick="saveCollection()">保存收藏</button>
+        </div>
+      </div>
+      <div class="panel"><h3>本趟收藏清單</h3><div id="collectionList" style="font-size:13px;"></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footerBrand">Judy's 拾光旅冊 · A JOURNAL OF JOURNEYS</span>
+    <span>把走過的日子，好好收藏。</span>
+  </footer>
+</div>
+
+<div id="printBook"></div>
+
+<!-- 彈窗：設定 / 備份 / 分享 -->
+<div id="backupModal" class="modal-bg">
+  <div class="modal-box" style="max-width:560px;">
+    <h3>旅行管理中心設定 & 備份</h3>
+    <label class="field">專屬品牌名稱（顯示於首頁與封面）</label>
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <input type="text" id="centerNameInput" style="margin:0;flex:1;" placeholder="例如：Judy's 拾光旅冊" />
+      <button class="btn" onclick="saveCenterName()">儲存</button>
+    </div>
+    <div class="notice">所有資料只存在這台裝置的瀏覽器中，換機或清空前請匯出 <b>.json</b> 備份檔存入雲端硬碟。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <button class="btn" onclick="exportFullBackup()">匯出全部備份 (.json)</button>
+      <button class="btn secondary" onclick="exportShareTemplate()">匯出當前純行程模板（給家人）</button>
+      <label class="file-btn ghost">匯入 / 還原 (.json)<input type="file" accept=".json,application/json" onchange="importFullBackup(this.files[0]); this.value='';" /></label>
+    </div>
+    <div id="backupMsg" class="status-msg"></div>
+    <h4 style="margin:14px 0 6px;font-size:13.5px;">管理現有旅程</h4>
+    <div id="tripManageList"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+      <button class="btn ghost" onclick="closeModal('backupModal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗：新增 / 編輯旅程 -->
+<div id="tripModal" class="modal-bg">
+  <div class="modal-box" style="max-width:540px;">
+    <h3 id="tripModalTitle">替下一段旅程，留一頁空白。</h3>
+    <label class="field">專屬書名 / 旅程名稱</label><input type="text" id="tTitle" placeholder="例如：春日飛驒物語" />
+    <label class="field">副標題（選填）</label><input type="text" id="tSub" placeholder="例如：名古屋・高山・飛驒古川・白川鄉・下呂" />
+    <div class="tables-2col" style="gap:10px;margin-bottom:0;">
+      <div><label class="field">出發日期（D1）</label><input type="date" id="tStart" /></div>
+      <div><label class="field">回程日期</label><input type="date" id="tEnd" /></div>
+    </div>
+    <div class="tables-2col" style="gap:10px;margin-bottom:0;">
+      <div><label class="field">旅伴（選填）</label><input type="text" id="tCompanions" placeholder="例如：Judy & Lee" /></div>
+      <div><label class="field">署名（封面／跋）</label><input type="text" id="tAuthor" placeholder="例如：Judy Kuo" /></div>
+    </div>
+    <label class="field">航班 / 交通備註（選填）</label><input type="text" id="tFlight" placeholder="例如：星宇 JX838 / JX839" />
+    <label class="field">本趟重要提醒 / 安全小叮嚀</label><textarea id="tReminder" placeholder="例如：行動電源務必隨身攜帶；集合時間提早 15 分鐘"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="btn ghost" onclick="closeModal('tripModal')">取消</button>
+      <button class="btn" onclick="saveTripModal()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗：編輯單日行程 -->
+<div id="dayModal" class="modal-bg">
+  <div class="modal-box">
+    <h3 id="dayModalTitle">編輯單日行程</h3>
+    <input type="hidden" id="dIdx" />
+    <div class="tables-2col" style="gap:10px;margin-bottom:0;">
+      <div><label class="field">詩意日標題</label><input type="text" id="dTitle" placeholder="例如：我們終於走回洞爺湖" /></div>
+      <div><label class="field">住宿飯店</label><input type="text" id="dStay" /></div>
+    </div>
+    <label class="field">當天短詩 / 引文（選填）</label><input type="text" id="dQuote" />
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;">
+      <strong style="font-size:13px;">行程明細（時間 ｜ 交通 ｜ 行程 ｜ 特別說明）</strong>
+      <button type="button" class="btn secondary small" onclick="addEditorRow()">＋ 新增一列</button>
+    </div>
+    <div id="scheduleEditorRows"></div>
+    <div id="dayMapLinksEditor" style="margin-top:10px;"></div>
+    <hr style="border:none;border-top:1px dashed var(--line);margin:14px 0;" />
+    <strong style="font-size:13px;display:block;margin-bottom:8px;">左頁底部專欄（選填）</strong>
+    <div class="tables-2col" style="gap:10px;margin-bottom:0;">
+      <div><label class="field">特別規劃</label><textarea id="dSpecial"></textarea></div>
+      <div><label class="field">推薦美食</label><textarea id="dFood"></textarea></div>
+      <div><label class="field">推薦行程 / 伴手禮</label><textarea id="dRec"></textarea></div>
+      <div><label class="field">本日挑戰</label><input type="text" id="dChallenge" /></div>
+    </div>
+    <div class="tables-2col" style="gap:10px;margin-bottom:0;">
+      <div><label class="field">右頁票券黏貼提示</label><input type="text" id="dTicket" /></div>
+      <div><label class="field">右頁蓋章區標題</label><input type="text" id="dStampTitle" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="btn ghost" onclick="closeModal('dayModal')">取消</button>
+      <button class="btn" onclick="saveDayModal()">儲存當天</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗：新增地圖 / 時刻表 -->
+<div id="mapModal" class="modal-bg">
+  <div class="modal-box" style="max-width:520px;">
+    <h3>新增地圖 / 交通時刻表</h3>
+    <label class="field">標題</label><input type="text" id="mTitle" placeholder="例如：洞爺湖巴士時刻表 / 名古屋地鐵圖" />
+    <label class="field">分類</label>
+    <select id="mCat"><option>地鐵 / JR 圖</option><option>巴士時刻表</option><option>飯店 / 集合點路線</option><option>觀光散策地圖</option><option>重要憑證截圖</option></select>
+    <label class="field">外部連結 / Google Maps 網址（選填）</label><input type="url" id="mUrl" placeholder="https://..." />
+    <label class="field">純文字時刻表速查（選填，離線也能看清小字）</label><textarea id="mText"></textarea>
+    <label class="field">上傳圖片（寬度上限 1200px）</label>
+    <label class="file-btn secondary small" style="margin-bottom:8px;">選擇圖片檔案<input type="file" id="mFile" accept="image/*" /></label>
+    <div id="mFileName" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn ghost" onclick="closeModal('mapModal')">取消</button>
+      <button class="btn" onclick="saveMapItem()">儲存地圖</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗：新增溝通卡 -->
+<div id="phraseModal" class="modal-bg">
+  <div class="modal-box" style="max-width:480px;">
+    <h3>新增語言溝通卡</h3>
+    <label class="field">分類標籤</label><input type="text" id="pCat" />
+    <label class="field">中文說明</label><input type="text" id="pZh" />
+    <label class="field">外文大字內容</label><textarea id="pJp"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="btn ghost" onclick="closeModal('phraseModal')">取消</button>
+      <button class="btn" onclick="savePhrase()">新增卡片</button>
+    </div>
+  </div>
+</div>
+
+<div id="jpModal" onclick="this.classList.remove('open')">
+  <div class="big-jp" id="modalJp"></div>
+  <div class="big-zh" id="modalZh"></div>
+  <button class="btn secondary" style="margin-top:30px;">點任意處關閉</button>
+</div>
+
+<div id="imgZoomModal" onclick="this.classList.remove('open')">
+  <img id="zoomImg" src="" alt="" />
+  <div id="zoomCaption" style="margin-top:10px;font-size:14px;font-weight:600;"></div>
+  <button class="btn secondary" style="margin-top:14px;">點任意處關閉</button>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  const STORE_KEY = "universal_travel_book_v3";
+  const HEADERS = ["record_id","timestamp","date","day_code","currency","amount_original","amount_jpy","category","payer","payment_method","note","exchange_rate","amount_twd"];
+  const CATEGORIES = ["機票","保險","住宿","交通","門票","餐飲","購物與伴手禮","其他","雜項"];
+  const DEFAULT_PACKING = [
+    "護照正本","電子機票與住宿憑證","錢包（信用卡、日幣現金）","手機與充電器","行動電源（務必隨身攜帶）",
+    "eSIM / 網卡","個人藥品","換洗衣物與外套","雨具（折疊傘）","單張厚紙卡（A6，蓋紀念章用）","雙層夾鏈袋 / L夾（收票券與印章）","筆與小筆記本"
+  ];
+  const TEMPLATE_JP = [
+    { cat:"飯店入住", zh:"我們預計會比較晚辦理入住，請協助保留房間。", jp:"チェックインが少し遅くなる予定です。お部屋を確保していただけますか？" },
+    { cat:"寄放行李", zh:"請問可以先寄放行李嗎？謝謝。", jp:"チェックイン前（後）に荷物を預かっていただけますか？" },
+    { cat:"計程車", zh:"請載我們到這裡，謝謝。", jp:"ここまでお願いします。" },
+    { cat:"餐廳用餐", zh:"請問兩位有位子嗎？", jp:"2名ですが、席はありますか？" },
+    { cat:"收集印章", zh:"請問這附近有紀念章可以蓋嗎？", jp:"すみません、この近くに記念スタンプはありますか？" },
+    { cat:"結帳付款", zh:"請問可以刷信用卡（或 IC 卡）嗎？", jp:"クレジットカード（またはICカード）は使えますか？" }
+  ];
+
+  const memFallback = {};
+  function loadState() {
+    try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch(e) { if (memFallback[STORE_KEY]) return JSON.parse(memFallback[STORE_KEY]); }
+    return { centerName: "Judy's 拾光旅冊", activeTripId: null, trips: [] };
+  }
+  function saveState() {
+    const s = JSON.stringify(state); memFallback[STORE_KEY] = s;
+    try { localStorage.setItem(STORE_KEY, s); } catch(e) {
+      alert("瀏覽器儲存空間已滿！建議刪除幾張舊照片或大型地圖圖片，或先匯出 .json 備份。");
+    }
+  }
+
+  let state = loadState();
+  if (!state.centerName) state.centerName = "Judy's 拾光旅冊";
+  let editingTripId = null;
+  let pendingMapFile = null;
+  let toastTimer = null;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const num = v => Number(String(v ?? "").replace(/,/g, "").replace(/[^\d.-]/g, "")) || 0;
+  const fmtTwd = n => "NT$ " + Math.round(n || 0).toLocaleString("en-US");
+  const fmtJpy = n => "¥" + Math.round(n || 0).toLocaleString("en-US");
+  const getTrip = () => state.trips.find(t => t.id === state.activeTripId) || null;
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.remove("hidden");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+  function dateAddDays(dateStr, offset) {
+    const [y, m, day] = dateStr.split("-").map(Number);
+    const d = new Date(y, m - 1, day + offset);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function daysBetween(start, end) {
+    const [y1, m1, d1] = start.split("-").map(Number);
+    const [y2, m2, d2] = end.split("-").map(Number);
+    return Math.max(1, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000) + 1);
+  }
+  function weekdayZh(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return ["日","一","二","三","四","五","六"][new Date(y, m - 1, d).getDay()];
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function showMsg(elId, text, isErr = false) {
+    const el = document.getElementById(elId); el.textContent = text;
+    el.className = "status-msg show" + (isErr ? " err" : "");
+  }
+  function zoomImage(src, caption = "") {
+    document.getElementById("zoomImg").src = src;
+    document.getElementById("zoomCaption").textContent = caption;
+    document.getElementById("imgZoomModal").classList.add("open");
+  }
+
+  function showHome() {
+    document.getElementById("tripView").classList.add("hidden");
+    document.getElementById("homeView").classList.remove("hidden");
+    renderBookshelf();
+    window.scrollTo(0, 0);
+  }
+  function openTrip(id) {
+    state.activeTripId = id; saveState();
+    document.getElementById("homeView").classList.add("hidden");
+    document.getElementById("tripView").classList.remove("hidden");
+    renderTripView();
+    window.scrollTo(0, 0);
+  }
+  function openTab(tabId) {
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+    document.getElementById("tab-" + tabId).classList.remove("hidden");
+    document.querySelectorAll(".tabs .tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  }
+  function openBackupModal() {
+    document.getElementById("centerNameInput").value = state.centerName;
+    renderTripManage();
+    document.getElementById("backupModal").classList.add("open");
+  }
+
+  function compressImage(file, maxWidth = 700, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("讀取圖片失敗"));
+      reader.onload = e => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("不支援的圖片格式"));
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function buildDaysArray(start, end, existingDays = []) {
+    const count = daysBetween(start, end), out = [];
+    for (let i = 0; i < count; i++) {
+      const code = "D" + (i + 1), dt = dateAddDays(start, i), prev = existingDays[i] || {};
+      out.push({
+        day: code, date: dt, title: prev.title || "", quote: prev.quote || "", stay: prev.stay || "",
+        schedule: Array.isArray(prev.schedule) ? prev.schedule : [],
+        photos: Array.isArray(prev.photos) ? prev.photos : [],
+        mapIds: Array.isArray(prev.mapIds) ? prev.mapIds : [],
+        special: prev.special || "", food: prev.food || "", rec: prev.rec || "", challenge: prev.challenge || "",
+        ticketHint: prev.ticketHint || "黏貼區：車票 / 門票票根",
+        stampCode: code + "-01", stampTitle: prev.stampTitle || "到此一遊紀念章"
+      });
+    }
+    return out;
+  }
+
+  function seasonClass(dateStr) {
+    const m = Number((dateStr || "").split("-")[1] || 0);
+    if (m === 12 || m === 1 || m === 2 || m === 11) return "winter";
+    return "";
+  }
+
+  function renderBrand() {
+    document.getElementById("centerNameDisplay").textContent = state.centerName;
+    document.getElementById("footerBrand").textContent = `${state.centerName} · A JOURNAL OF JOURNEYS`;
+    document.title = `${state.centerName}｜行旅誌 V4.0 文青成書核心版`;
+  }
+
+  function renderBookshelf() {
+    renderBrand();
+    const grid = document.getElementById("bookshelfGrid");
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const cards = state.trips.map(t => {
+      const status = t.endDate < todayStr ? "已完成" : (t.startDate > todayStr ? "規劃中" : "旅途中");
+      const visualCls = seasonClass(t.startDate);
+      const yr = (t.startDate || "").slice(0, 4);
+      const nights = Math.max(0, t.days.length - 1);
+      return `
+        <article class="trip">
+          <div class="tripvisual ${visualCls}">
+            <small>${yr ? `${yr} · ${t.days.length} DAYS` : "TRAVEL BOOK"}</small>
+            ${t.coverPhoto ? `<img src="${t.coverPhoto}" alt="${esc(t.title)}" />` : ""}
+          </div>
+          <div class="tripbody">
+            <div class="trip-status">${status}　／　${t.days.length} DAYS · ${nights} NIGHTS</div>
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.subtitle || t.companions || "點擊翻開，繼續書寫這段旅程。")}</p>
+            <div class="tripfoot">
+              <span>${t.startDate} — ${t.endDate.slice(5)}</span>
+              <button class="open-link" onclick="openTrip('${t.id}')">翻開這本旅行誌 ↗</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    const addCard = `
+      <article class="trip" style="border-style:dashed;">
+        <div class="tripvisual future"><small>YOUR NEXT STORY</small></div>
+        <div class="tripbody">
+          <div class="trip-status">空白範本　／　等待下一次出發</div>
+          <h3>下一段旅程</h3>
+          <p>還沒決定目的地，也可以先留一個位置，或匯入舊旅程的 .json 檔。</p>
+          <div class="tripfoot">
+            <span>自由建立天數</span>
+            <button class="open-link" onclick="openNewTripModal()">＋ 開始構思 ↗</button>
+          </div>
+        </div>
+      </article>`;
+    grid.innerHTML = cards + addCard;
+  }
+
+  function saveCenterName() {
+    state.centerName = document.getElementById("centerNameInput").value.trim() || "Judy's 拾光旅冊";
+    saveState(); renderBrand();
+    showMsg("backupMsg", "已更新品牌名稱！");
+  }
+
+  function openNewTripModal() {
+    editingTripId = null; document.getElementById("tripModalTitle").textContent = "替下一段旅程，留一頁空白。";
+    ["tTitle","tSub","tStart","tEnd","tCompanions","tAuthor","tFlight","tReminder"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("tripModal").classList.add("open");
+  }
+  function openEditTripModal() {
+    const t = getTrip(); if (!t) return; editingTripId = t.id;
+    document.getElementById("tripModalTitle").textContent = "編輯旅程資訊 & 重要提醒";
+    document.getElementById("tTitle").value = t.title;
+    document.getElementById("tSub").value = t.subtitle || "";
+    document.getElementById("tStart").value = t.startDate;
+    document.getElementById("tEnd").value = t.endDate;
+    document.getElementById("tCompanions").value = t.companions || "";
+    document.getElementById("tAuthor").value = t.author || "";
+    document.getElementById("tFlight").value = t.flight || "";
+    document.getElementById("tReminder").value = t.reminder || "";
+    document.getElementById("tripModal").classList.add("open");
+  }
+  function saveTripModal() {
+    const title = document.getElementById("tTitle").value.trim();
+    const start = document.getElementById("tStart").value, end = document.getElementById("tEnd").value;
+    if (!title || !start || !end) { alert("請填寫專屬書名、出發日期與回程日期"); return; }
+    if (end < start) { alert("回程日期不能早於出發日期"); return; }
+    if (editingTripId) {
+      const t = state.trips.find(x => x.id === editingTripId);
+      if (t) {
+        t.title = title; t.subtitle = document.getElementById("tSub").value.trim();
+        t.startDate = start; t.endDate = end;
+        t.companions = document.getElementById("tCompanions").value.trim();
+        t.author = document.getElementById("tAuthor").value.trim();
+        t.flight = document.getElementById("tFlight").value.trim();
+        t.reminder = document.getElementById("tReminder").value.trim();
+        t.days = buildDaysArray(start, end, t.days);
+      }
+      saveState(); closeModal("tripModal"); renderTripView(); toast("已更新旅程資訊");
+    } else {
+      const newTrip = {
+        id: "trip_" + Date.now(), title, subtitle: document.getElementById("tSub").value.trim(),
+        startDate: start, endDate: end,
+        companions: document.getElementById("tCompanions").value.trim(),
+        author: document.getElementById("tAuthor").value.trim(),
+        flight: document.getElementById("tFlight").value.trim(),
+        reminder: document.getElementById("tReminder").value.trim(),
+        coverPhoto: "", backPhoto: "", epilogueTitle: "跋", epilogueText: "",
+        days: buildDaysArray(start, end), maps: [],
+        packing: DEFAULT_PACKING.map(name => ({ name, done: false })),
+        expenses: [], phrases: [], diaries: {}, collections: []
+      };
+      state.trips.push(newTrip); state.activeTripId = newTrip.id;
+      saveState(); closeModal("tripModal"); openTrip(newTrip.id); toast("已建立新旅行書！");
+    }
+  }
+  function deleteTrip(id) {
+    const t = state.trips.find(x => x.id === id);
+    if (!t || !confirm(`確定刪除旅程「${t.title}」嗎？`)) return;
+    state.trips = state.trips.filter(x => x.id !== id);
+    if (state.activeTripId === id) state.activeTripId = state.trips[0]?.id || null;
+    saveState(); renderTripManage(); renderBookshelf();
+    if (!getTrip()) showHome();
+  }
+
+  function renderTripView() {
+    const trip = getTrip(); if (!trip) { showHome(); return; }
+    document.getElementById("tripInfoTitle").textContent = trip.title;
+    document.getElementById("tripInfoMeta").textContent =
+      `${trip.startDate} — ${trip.endDate}（${trip.days.length} 天）` +
+      (trip.subtitle ? `｜${trip.subtitle}` : "") +
+      (trip.companions ? `｜${trip.companions}` : "") +
+      (trip.flight ? `｜${trip.flight}` : "");
+
+    const rb = document.getElementById("reminderBanner");
+    if (trip.reminder) { rb.style.display = "block"; rb.innerHTML = `<b>重要提醒與安全叮嚀：</b>\n${esc(trip.reminder)}`; }
+    else rb.style.display = "none";
+
+    if (!Array.isArray(trip.packing)) trip.packing = DEFAULT_PACKING.map(name => ({ name, done: false }));
+    if (!Array.isArray(trip.maps)) trip.maps = [];
+    renderSpreads(trip); renderOverview(trip); renderMaps(trip); renderBookTab(trip);
+    renderStats(trip); renderPacking(trip); renderPhrases(trip); renderDiaryAndCollections(trip);
+  }
+
+  function renderOverview(trip) {
+    document.getElementById("overviewRows").innerHTML = trip.days.map(d => {
+      const summary = (d.schedule || []).map(r => r.activity).filter(Boolean).slice(0, 4).join(" → ");
+      return `<tr><td><b>${d.day}</b></td><td>${d.date} (${weekdayZh(d.date)})</td><td>${esc(d.title)}</td><td>${esc(d.stay)}</td><td>${esc(summary || "—")}</td></tr>`;
+    }).join("");
+  }
+
+  function renderSpreads(trip) {
+    const allMaps = trip.maps || [];
+    document.getElementById("tab-itinerary").innerHTML = trip.days.map((d, idx) => {
+      const dayItems = trip.expenses.filter(r => (r.day_code || derivePeriodForTrip(trip, r.date)) === d.day);
+      const dayTwd = dayItems.reduce((s, r) => s + num(r.amount_twd), 0), dayJpy = dayItems.reduce((s, r) => s + num(r.amount_jpy), 0);
+      const expHtml = dayItems.length
+        ? `<div class="day-exp-pill">本日記帳：${fmtTwd(dayTwd)}（${fmtJpy(dayJpy)}）｜${dayItems.length} 筆</div>`
+        : `<div class="day-exp-pill" style="background:#efeae0;color:var(--muted);">本日記帳：NT$ 0</div>`;
+      const tableRows = (d.schedule && d.schedule.length)
+        ? d.schedule.map(r => `<tr><td class="col-time">${esc(r.time)}</td><td class="col-trans">${esc(r.transport)}</td><td class="col-act">${esc(r.activity)}</td><td class="col-note">${esc(r.note)}</td></tr>`).join("")
+        : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:12px;">點右上角「編輯」填寫 4 欄行程</td></tr>`;
+      const hl = [];
+      if (d.special) hl.push(`<div class="hl-box accent"><strong>特別規劃</strong><div class="hl-text">${esc(d.special)}</div></div>`);
+      if (d.food) hl.push(`<div class="hl-box"><strong>推薦美食</strong><div class="hl-text">${esc(d.food)}</div></div>`);
+      if (d.rec) hl.push(`<div class="hl-box"><strong>推薦行程 / 伴手禮</strong><div class="hl-text">${esc(d.rec)}</div></div>`);
+      if (d.challenge) hl.push(`<div class="hl-box accent"><strong>本日挑戰</strong><div class="hl-text">${esc(d.challenge)}</div></div>`);
+
+      const linkedMaps = (d.mapIds || []).map(id => allMaps.find(m => m.id === id)).filter(Boolean);
+      const mapBtns = linkedMaps.length ? `<div class="linked-maps">${linkedMaps.map(m =>
+        m.dataUrl ? `<button type="button" class="btn secondary xs" onclick="zoomImage('${m.dataUrl}','${esc(m.title)}')">查看地圖：${esc(m.title)}</button>`
+        : m.url ? `<a href="${esc(m.url)}" target="_blank" style="font-size:11px;color:var(--rust);">↗ ${esc(m.title)}</a>`
+        : `<button type="button" class="btn ghost xs" onclick="alert('${esc((m.text || m.title).replace(/'/g,"\\'"))}')">時刻速查：${esc(m.title)}</button>`
+      ).join("")}</div>` : "";
+
+      const photos = Array.isArray(d.photos) ? d.photos : [];
+      const photoHtml = `
+        <div class="photo-section">
+          <div class="photo-header">
+            <span>當日照片（已選 ${photos.filter(p => p.selected).length} / ${photos.length} 張印入 A5）</span>
+            <label class="file-btn xs" style="padding:3px 8px;font-size:11px;">
+              ＋ 上傳照片
+              <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(${idx}, this.files); this.value='';" />
+            </label>
+          </div>
+          ${photos.length ? `<div class="photo-grid">${photos.map(p => `
+            <div class="photo-item ${p.selected ? 'selected' : ''}">
+              <img src="${p.dataUrl}" alt="${esc(p.name)}" onclick="zoomImage('${p.dataUrl}','${esc(p.name)}')" />
+              <div class="photo-actions">
+                <button type="button" class="btn xs ${p.selected ? 'rust' : 'ghost'}" onclick="togglePhotoSelect(${idx}, '${p.id}')">${p.selected ? '已選入' : '選入 A5'}</button>
+                <button type="button" class="btn xs danger" onclick="deletePhoto(${idx}, '${p.id}')">刪</button>
+              </div>
+            </div>`).join("")}</div>` : `<div style="font-size:11px;color:var(--muted);text-align:center;padding:6px 0;">尚無照片</div>`}
+        </div>`;
+
+      return `
+        <article class="spread">
+          <div class="page page-left">
+            <div class="badge-row">
+              <span class="badge">${d.day}｜${d.date}（${weekdayZh(d.date)}）</span>
+              <button class="btn secondary small" onclick="openDayModal(${idx})">編輯</button>
+            </div>
+            <h2>${esc(d.title || "尚未設定詩意日標題")}</h2>
+            ${d.quote ? `<div class="poetic-quote">「${esc(d.quote)}」</div>` : ""}
+            <div class="meta">住宿：${esc(d.stay || "尚未填寫")}</div>
+            ${expHtml}
+            <div class="table-wrap sched-table">
+              <table><thead><tr><th class="col-time">時間</th><th class="col-trans">交通</th><th class="col-act">行程</th><th class="col-note">特別說明</th></tr></thead><tbody>${tableRows}</tbody></table>
+            </div>
+            ${hl.length ? `<div class="highlights-grid">${hl.join("")}</div>` : ""}
+            ${mapBtns}
+          </div>
+          <div class="page page-right">
+            <span class="badge sage">到此一遊｜A5 蓋章 & 照片頁（${d.day}）</span>
+            <div class="stamp-box">
+              <div class="stamp-code">${d.stampCode}</div>
+              <div>${esc(d.stampTitle)}</div>
+              <div style="margin-top:3px;font-size:10px;">（現場蓋在單張 A6 厚紙卡上，回國貼於此處）</div>
+            </div>
+            ${photoHtml}
+            <div class="ticket-box"><strong style="color:var(--rust);">貼貼黏黏留下證據</strong><div>${esc(d.ticketHint)}</div></div>
+            <div class="diary-lines"><div class="lbl">旅記點滴：</div><div class="diary-line"></div><div class="diary-line"></div></div>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  async function handlePhotoUpload(dayIdx, files) {
+    const trip = getTrip(); if (!trip || !files || !files.length) return;
+    const d = trip.days[dayIdx]; if (!Array.isArray(d.photos)) d.photos = [];
+    for (const file of files) {
+      try {
+        const dataUrl = await compressImage(file, 700, 0.72);
+        d.photos.push({ id: "ph_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), name: file.name, dataUrl, selected: true });
+      } catch (err) { alert("照片處理失敗：" + (err.message || file.name)); }
+    }
+    saveState(); renderSpreads(trip);
+  }
+  function togglePhotoSelect(dayIdx, photoId) {
+    const t = getTrip(), p = (t.days[dayIdx].photos || []).find(x => x.id === photoId);
+    if (p) { p.selected = !p.selected; saveState(); renderSpreads(t); }
+  }
+  function deletePhoto(dayIdx, photoId) {
+    const t = getTrip(); t.days[dayIdx].photos = (t.days[dayIdx].photos || []).filter(x => x.id !== photoId);
+    saveState(); renderSpreads(t);
+  }
+
+  document.getElementById("mFile").addEventListener("change", e => {
+    pendingMapFile = e.target.files[0] || null;
+    document.getElementById("mFileName").textContent = pendingMapFile ? `已選取：${pendingMapFile.name}` : "";
+  });
+  function openMapModal() {
+    pendingMapFile = null; ["mTitle","mUrl","mText"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("mFileName").textContent = "";
+    document.getElementById("mapModal").classList.add("open");
+  }
+  async function saveMapItem() {
+    const t = getTrip(); if (!t) return;
+    const title = document.getElementById("mTitle").value.trim();
+    if (!title) { alert("請填寫地圖／時刻表標題"); return; }
+    if (!Array.isArray(t.maps)) t.maps = [];
+    let dataUrl = "";
+    if (pendingMapFile) {
+      try { dataUrl = await compressImage(pendingMapFile, 1200, 0.8); }
+      catch (e) { alert("圖片處理失敗：" + e.message); return; }
+    }
+    t.maps.push({ id: "map_" + Date.now(), title, cat: document.getElementById("mCat").value, url: document.getElementById("mUrl").value.trim(), text: document.getElementById("mText").value.trim(), dataUrl });
+    saveState(); closeModal("mapModal"); renderMaps(t); renderSpreads(t); toast("已新增地圖 / 時刻表");
+  }
+  function deleteMapItem(id) {
+    const t = getTrip(); t.maps = (t.maps || []).filter(m => m.id !== id);
+    t.days.forEach(d => { d.mapIds = (d.mapIds || []).filter(x => x !== id); });
+    saveState(); renderMaps(t); renderSpreads(t);
+  }
+  function renderMaps(trip) {
+    const list = trip.maps || [], el = document.getElementById("mapsContainer");
+    if (!list.length) { el.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">尚未新增地圖或交通時刻表。</div>`; return; }
+    el.innerHTML = list.map(m => `
+      <div class="map-card">
+        <div><span class="badge sage">${esc(m.cat)}</span><h3 style="margin:6px 0 0;font-size:15px;font-family:Georgia,'Noto Serif TC',serif;">${esc(m.title)}</h3></div>
+        ${m.dataUrl ? `<img src="${m.dataUrl}" alt="${esc(m.title)}" onclick="zoomImage('${m.dataUrl}','${esc(m.title)}')" />` : ""}
+        ${m.text ? `<div class="map-text">${esc(m.text)}</div>` : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;">
+          <div>${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--rust);">開啟外部連結 ↗</a>` : ""}</div>
+          <button class="btn danger xs" onclick="deleteMapItem('${m.id}')">刪除</button>
+        </div>
+      </div>`).join("");
+  }
+
+  async function uploadBookPhoto(which, file) {
+    const t = getTrip(); if (!t || !file) return;
+    try {
+      const dataUrl = await compressImage(file, 900, 0.78);
+      if (which === "cover") t.coverPhoto = dataUrl; else t.backPhoto = dataUrl;
+      saveState(); renderBookTab(t); toast("已更新封面／封底照片");
+    } catch (e) { alert("圖片處理失敗：" + e.message); }
+  }
+  function saveBookMeta() {
+    const t = getTrip(); if (!t) return;
+    t.title = document.getElementById("bTitle").value.trim() || t.title;
+    t.subtitle = document.getElementById("bSub").value.trim();
+    t.author = document.getElementById("bAuthor").value.trim();
+    t.epilogueTitle = document.getElementById("bEpiTitle").value.trim() || "跋";
+    t.epilogueText = document.getElementById("bEpiText").value;
+    saveState(); renderTripView();
+    document.getElementById("bookStatus").textContent = "已儲存";
+    setTimeout(() => document.getElementById("bookStatus").textContent = "", 2000);
+  }
+  function renderBookTab(trip) {
+    document.getElementById("bTitle").value = trip.title || "";
+    document.getElementById("bSub").value = trip.subtitle || "";
+    document.getElementById("bAuthor").value = trip.author || "";
+    document.getElementById("bEpiTitle").value = trip.epilogueTitle || "跋";
+    document.getElementById("bEpiText").value = trip.epilogueText || "";
+    document.getElementById("bookPhotosPreview").innerHTML = `
+      ${trip.coverPhoto ? `<div style="font-size:11px;color:var(--muted);">封面預覽<br><img src="${trip.coverPhoto}" style="height:70px;border:1px solid var(--line);margin-top:3px;"></div>` : ""}
+      ${trip.backPhoto ? `<div style="font-size:11px;color:var(--muted);">封底預覽<br><img src="${trip.backPhoto}" style="height:70px;border:1px solid var(--line);margin-top:3px;"></div>` : ""}`;
+  }
+
+  function addEditorRow(row = { time:"", transport:"", activity:"", note:"" }) {
+    const div = document.createElement("div"); div.className = "row-editor";
+    div.innerHTML = `
+      <input type="text" class="re-time" placeholder="時間" value="${esc(row.time)}" />
+      <textarea class="re-trans" placeholder="交通">${esc(row.transport)}</textarea>
+      <textarea class="re-act" placeholder="行程">${esc(row.activity)}</textarea>
+      <textarea class="re-note" placeholder="特別說明">${esc(row.note)}</textarea>
+      <button type="button" class="btn danger small" onclick="this.parentElement.remove()">刪</button>`;
+    document.getElementById("scheduleEditorRows").appendChild(div);
+  }
+  function openDayModal(idx) {
+    const t = getTrip(), d = t.days[idx];
+    document.getElementById("dIdx").value = idx;
+    document.getElementById("dayModalTitle").textContent = `編輯 ${d.day}｜${d.date}（${weekdayZh(d.date)}）`;
+    document.getElementById("dTitle").value = d.title; document.getElementById("dQuote").value = d.quote || "";
+    document.getElementById("dStay").value = d.stay;
+    document.getElementById("dSpecial").value = d.special || ""; document.getElementById("dFood").value = d.food || "";
+    document.getElementById("dRec").value = d.rec || ""; document.getElementById("dChallenge").value = d.challenge || "";
+    document.getElementById("dTicket").value = d.ticketHint || ""; document.getElementById("dStampTitle").value = d.stampTitle || "";
+    const wrap = document.getElementById("scheduleEditorRows"); wrap.innerHTML = "";
+    if (d.schedule && d.schedule.length) d.schedule.forEach(r => addEditorRow(r)); else addEditorRow();
+    const maps = t.maps || [], linked = d.mapIds || [];
+    document.getElementById("dayMapLinksEditor").innerHTML = maps.length
+      ? `<strong style="font-size:12px;display:block;margin-bottom:4px;">關聯當天的地圖 / 時刻表：</strong>` +
+        maps.map(m => `<label style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:12px;"><input type="checkbox" class="dm-cb" value="${m.id}" ${linked.includes(m.id) ? "checked" : ""}/>${esc(m.title)}</label>`).join("")
+      : "";
+    document.getElementById("dayModal").classList.add("open");
+  }
+  function saveDayModal() {
+    const t = getTrip(), d = t.days[Number(document.getElementById("dIdx").value)];
+    d.title = document.getElementById("dTitle").value.trim(); d.quote = document.getElementById("dQuote").value.trim();
+    d.stay = document.getElementById("dStay").value.trim();
+    d.special = document.getElementById("dSpecial").value.trim(); d.food = document.getElementById("dFood").value.trim();
+    d.rec = document.getElementById("dRec").value.trim(); d.challenge = document.getElementById("dChallenge").value.trim();
+    d.ticketHint = document.getElementById("dTicket").value.trim() || "黏貼區：車票 / 門票票根";
+    d.stampTitle = document.getElementById("dStampTitle").value.trim() || "到此一遊紀念章";
+    d.schedule = [...document.querySelectorAll("#scheduleEditorRows .row-editor")].map(el => ({
+      time: el.querySelector(".re-time").value.trim(), transport: el.querySelector(".re-trans").value.trim(),
+      activity: el.querySelector(".re-act").value.trim(), note: el.querySelector(".re-note").value.trim()
+    })).filter(r => r.time || r.transport || r.activity || r.note);
+    d.mapIds = [...document.querySelectorAll("#dayMapLinksEditor .dm-cb:checked")].map(el => el.value);
+    saveState(); closeModal("dayModal"); renderSpreads(t); renderOverview(t); toast("已儲存單日行程");
+  }
+
+  function derivePeriodForTrip(trip, date) {
+    if (!date) return "";
+    if (date < trip.startDate) return "行前";
+    if (date > trip.endDate) return "回國後";
+    return "D" + daysBetween(trip.startDate, date);
+  }
+
+  function prepareAndPrint() {
+    const t = getTrip(); if (!t) return;
+    const pb = document.getElementById("printBook");
+    const tocItems = [
+      `<li><span>全行程總表（鳥瞰頁）</span><span>OVERVIEW</span></li>`,
+      ...t.days.map(d => `<li><span>${d.day}｜${d.date}　${esc(d.title || "")}</span><span>${d.day}</span></li>`),
+      `<li><span>公用地圖與交通時刻表</span><span>MAPS</span></li>`,
+      `<li><span>到此一遊（自由蓋章頁）</span><span>STAMPS</span></li>`,
+      `<li><span>${esc(t.epilogueTitle || "跋")}</span><span>END</span></li>`
+    ].join("");
+    const overviewRows = t.days.map(d => `<tr><td style="padding:3px 4px;border-bottom:1px solid #ddd;font-size:9.5px;"><b>${d.day}</b> ${d.date.slice(5)}</td><td style="padding:3px 4px;border-bottom:1px solid #ddd;font-size:9.5px;">${esc(d.title)}</td><td style="padding:3px 4px;border-bottom:1px solid #ddd;font-size:9.5px;">${esc(d.stay)}</td></tr>`).join("");
+    let html = `
+      <div class="p-spread">
+        <div class="p-page p-left p-cover">
+          <div style="font-size:11px;color:#77817c;letter-spacing:0.15em;">${esc(state.centerName)}</div>
+          ${t.coverPhoto ? `<img src="${t.coverPhoto}" />` : `<div style="height:60mm;display:flex;align-items:center;color:#aaa;font-size:12px;">（可於「封面 / 跋」分頁上傳封面照）</div>`}
+          <h1>${esc(t.title)}</h1>
+          <div class="sub">${esc(t.subtitle || "")}</div>
+          <div style="font-size:11.5px;margin-top:8px;">${t.startDate} ～ ${t.endDate}｜${esc(t.companions || "")}</div>
+          ${t.author ? `<div style="font-size:11px;color:#77817c;margin-top:6px;">${esc(t.author)}</div>` : ""}
+        </div>
+        <div class="p-page">
+          <h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:16px;margin:0 0 8px;border-bottom:1.5px solid #b66e55;padding-bottom:4px;">目錄</h2>
+          <ul class="p-toc-list">${tocItems}</ul>
+          ${t.reminder ? `<div style="margin-top:auto;font-size:9.5px;background:#f8f0e4;padding:6px 8px;border-left:3px solid #b66e55;white-space:pre-wrap;"><b>重要提醒：</b>\n${esc(t.reminder)}</div>` : ""}
+        </div>
+      </div>
+      <div class="p-spread">
+        <div class="p-page p-left"><h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:15px;margin:0 0 8px;">全行程總表</h2><table style="width:100%;border-collapse:collapse;">${overviewRows}</table></div>
+        <div class="p-page"><h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:15px;margin:0 0 8px;">出發前行李確認 & 航班</h2><div style="font-size:10px;color:#555;margin-bottom:8px;">${esc(t.flight || "—")}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:9.5px;">${(t.packing || []).map(i => `<div>□ ${esc(i.name)}</div>`).join("")}</div></div>
+      </div>`;
+    t.days.forEach(d => {
+      const rows = (d.schedule || []).map(r => `<tr><td style="width:17%;font-weight:600;color:#657b69;">${esc(r.time)}</td><td style="width:21%;">${esc(r.transport)}</td><td style="width:34%;">${esc(r.activity)}</td><td style="width:28%;color:#555;">${esc(r.note)}</td></tr>`).join("");
+      const selPhotos = (d.photos || []).filter(p => p.selected);
+      html += `
+        <div class="p-spread">
+          <div class="p-page p-left">
+            <div style="font-size:10px;color:#b66e55;font-weight:700;">${d.day}｜${d.date}（${weekdayZh(d.date)}）</div>
+            <h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:14.5px;margin:2px 0;">${esc(d.title || "")}</h2>
+            ${d.quote ? `<div style="font-size:9.5px;color:#b66e55;font-style:italic;margin-bottom:3px;">「${esc(d.quote)}」</div>` : ""}
+            <div style="font-size:9.5px;color:#666;margin-bottom:5px;">住宿：${esc(d.stay || "")}</div>
+            <table class="p-sched-table" style="width:100%;border-collapse:collapse;"><thead><tr style="background:#eee9de;"><th>時間</th><th>交通</th><th>行程</th><th>特別說明</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="text-align:center;color:#aaa;">（尚未填寫）</td></tr>`}</tbody></table>
+            <div style="margin-top:auto;">
+              ${d.special ? `<div class="p-hl-box"><b>特別規劃：</b>${esc(d.special)}</div>` : ""}
+              ${d.food ? `<div class="p-hl-box"><b>推薦美食：</b>${esc(d.food)}</div>` : ""}
+              ${d.rec ? `<div class="p-hl-box"><b>推薦行程 / 伴手禮：</b>${esc(d.rec)}</div>` : ""}
+              ${d.challenge ? `<div class="p-hl-box"><b>本日挑戰：</b>${esc(d.challenge)}</div>` : ""}
+            </div>
+          </div>
+          <div class="p-page">
+            <div style="font-size:10px;color:#657b69;font-weight:700;">到此一遊｜${d.day} 蓋章 & 照片頁</div>
+            <div style="flex:1;border:1.5px dashed #b9b0a2;margin:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;font-size:10px;"><b style="color:#b66e55;font-size:13px;">${d.stampCode}</b><span>${esc(d.stampTitle)}</span></div>
+            ${selPhotos.length ? `<div class="p-photo-row">${selPhotos.slice(0,4).map(p => `<img src="${p.dataUrl}" />`).join("")}</div>` : ""}
+            <div style="border:1.5px dashed #b9b0a2;padding:5px;text-align:center;font-size:9.5px;color:#888;min-height:22mm;display:flex;flex-direction:column;justify-content:center;"><b style="color:#b66e55;">貼貼黏黏留下證據</b><span>${esc(d.ticketHint)}</span></div>
+            <div style="margin-top:4px;font-size:9px;color:#777;">旅記點滴：</div>
+            <div style="border-bottom:1px solid #ccc;height:14px;"></div><div style="border-bottom:1px solid #ccc;height:14px;"></div>
+          </div>
+        </div>`;
+    });
+    const maps = t.maps || [];
+    for (let i = 0; i < maps.length; i += 2) {
+      const m1 = maps[i], m2 = maps[i+1];
+      const mapHtml = m => m ? `<div style="font-size:11px;font-weight:700;color:#657b69;">${esc(m.cat)}｜${esc(m.title)}</div>${m.dataUrl ? `<img class="p-map-img" src="${m.dataUrl}" />` : ""}${m.text ? `<div style="font-size:9.5px;white-space:pre-wrap;margin-top:4px;">${esc(m.text)}</div>` : ""}` : "";
+      html += `<div class="p-spread"><div class="p-page p-left">${mapHtml(m1)}</div><div class="p-page">${mapHtml(m2)}</div></div>`;
+    }
+    html += `
+      <div class="p-spread">
+        <div class="p-page p-left"><h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:14px;margin:0;">到此一遊（自由蓋章頁）</h2><div class="p-free-stamp">實體印章 / 御朱印黏貼區</div></div>
+        <div class="p-page"><h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:14px;margin:0;">貼貼黏黏留下證據（自由票券頁）</h2><div class="p-free-stamp">車票 / 門票 / 收據黏貼區</div></div>
+      </div>
+      <div class="p-spread">
+        <div class="p-page p-left">
+          <h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:16px;margin:0;border-bottom:1px solid #b66e55;padding-bottom:4px;">${esc(t.epilogueTitle || "跋")}</h2>
+          <div class="p-epilogue">${esc(t.epilogueText || "（可於「封面 / 跋」分頁填寫這趟旅程的後記與心情）")}</div>
+          ${t.author ? `<div style="margin-top:auto;text-align:right;font-size:11px;color:#555;">${esc(t.author)}</div>` : ""}
+        </div>
+        <div class="p-page p-cover">
+          ${t.backPhoto ? `<img src="${t.backPhoto}" />` : ""}
+          <div style="font-size:12px;color:#666;margin-top:auto;">${esc(t.title)}｜${t.startDate} – ${t.endDate}</div>
+          <div style="font-size:10px;color:#aaa;margin-top:4px;">${esc(state.centerName)}</div>
+        </div>
+      </div>`;
+    pb.innerHTML = html; window.print();
+  }
+
+  function renderPacking(trip) {
+    document.getElementById("packingContainer").innerHTML = trip.packing.map((item, idx) => `
+      <div class="check-item ${item.done ? 'done' : ''}">
+        <label><input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePack(${idx}, this.checked)" /><span>${esc(item.name)}</span></label>
+        <button class="btn danger xs" onclick="removePack(${idx})">✕</button>
+      </div>`).join("");
+  }
+  function addPackItem() { const t = getTrip(), el = document.getElementById("newPackItem"), name = el.value.trim(); if (!t || !name) return; t.packing.push({ name, done: false }); el.value = ""; saveState(); renderPacking(t); }
+  function togglePack(idx, done) { const t = getTrip(); t.packing[idx].done = done; saveState(); renderPacking(t); }
+  function removePack(idx) { const t = getTrip(); t.packing.splice(idx, 1); saveState(); renderPacking(t); }
+
+  function renderStats(trip) {
+    const ex = trip.expenses, totalTwd = ex.reduce((s, r) => s + num(r.amount_twd), 0), totalJpy = ex.reduce((s, r) => s + num(r.amount_jpy), 0);
+    const payers = [...new Set(ex.map(r => r.payer).filter(Boolean))], p1Name = payers[0] || "Judy", p2Name = payers[1] || "Lee";
+    const p1 = ex.filter(r => r.payer === p1Name), p2 = ex.filter(r => r.payer === p2Name);
+    document.getElementById("totalTwd").textContent = fmtTwd(totalTwd); document.getElementById("totalCount").textContent = `共 ${ex.length} 筆紀錄`;
+    document.getElementById("totalJpy").textContent = fmtJpy(totalJpy);
+    document.getElementById("p1Twd").textContent = fmtTwd(p1.reduce((s, r) => s + num(r.amount_twd), 0)); document.getElementById("p1Count").textContent = `${p1Name}｜${p1.length} 筆`;
+    document.getElementById("p2Twd").textContent = fmtTwd(p2.reduce((s, r) => s + num(r.amount_twd), 0)); document.getElementById("p2Count").textContent = `${p2Name}｜${p2.length} 筆`;
+    const periods = ["行前", ...trip.days.map(d => d.day), "回國後"];
+    document.getElementById("periodRows").innerHTML = periods.map(p => { const a = ex.filter(r => (r.day_code || derivePeriodForTrip(trip, r.date)) === p); return `<tr><td>${p}</td><td class="num">${fmtTwd(a.reduce((s, r) => s + num(r.amount_twd), 0))}</td><td class="num">${a.length}</td></tr>`; }).join("");
+    document.getElementById("categoryRows").innerHTML = CATEGORIES.map(c => { const a = ex.filter(r => r.category === c); return `<tr><td>${c}</td><td class="num">${fmtTwd(a.reduce((s, r) => s + num(r.amount_twd), 0))}</td><td class="num">${a.length}</td></tr>`; }).join("");
+    document.getElementById("expenseRows").innerHTML = ex.length ? ex.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.day_code || derivePeriodForTrip(trip, r.date))}</td><td>${esc(r.category)}</td><td>${esc(r.payer)}</td><td>${esc(r.payment_method)}</td><td>${esc(r.currency)}</td><td class="num">${num(r.amount_original).toLocaleString()}</td><td class="num">${fmtTwd(num(r.amount_twd))}</td><td>${esc(r.note)}</td></tr>`).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">本趟尚未匯入記帳資料。</td></tr>`;
+  }
+
+  function addTemplatePhrases() {
+    const t = getTrip(); if (!t) return;
+    TEMPLATE_JP.forEach(p => t.phrases.push({ id: "ph_" + Date.now() + Math.random().toString(36).slice(2,5), ...p }));
+    saveState(); renderPhrases(t); toast("已加入 6 張常用日文模板");
+  }
+  function openPhraseModal() { ["pCat","pZh","pJp"].forEach(id => document.getElementById(id).value = ""); document.getElementById("phraseModal").classList.add("open"); }
+  function savePhrase() { const t = getTrip(); if (!t) return; const cat = document.getElementById("pCat").value.trim() || "常用", zh = document.getElementById("pZh").value.trim(), jp = document.getElementById("pJp").value.trim(); if (!zh || !jp) { alert("請填寫中文說明與外文內容"); return; } t.phrases.push({ id: "ph_" + Date.now(), cat, zh, jp }); saveState(); closeModal("phraseModal"); renderPhrases(t); }
+  function deletePhrase(id) { const t = getTrip(); t.phrases = t.phrases.filter(p => p.id !== id); saveState(); renderPhrases(t); }
+  function openJpModal(idx) { const c = getTrip().phrases[idx]; document.getElementById("modalJp").textContent = c.jp; document.getElementById("modalZh").textContent = c.zh; document.getElementById("jpModal").classList.add("open"); }
+  function renderPhrases(trip) {
+    const el = document.getElementById("jpCardsContainer");
+    if (!trip.phrases.length) { el.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">尚未新增語言溝通卡，可點上方「一鍵加入 6 張常用日文模板」。</div>`; return; }
+    el.innerHTML = trip.phrases.map((c, idx) => `<div class="jp-card"><div class="cat">${esc(c.cat)}</div><div class="zh">${esc(c.zh)}</div><div class="jp" onclick="openJpModal(${idx})">${esc(c.jp)}</div><div class="card-actions"><span onclick="openJpModal(${idx})" style="cursor:pointer;color:var(--green);">點文字全螢幕放大</span><button class="btn danger xs" onclick="deletePhrase('${c.id}')">刪除</button></div></div>`).join("");
+  }
+
+  function renderDiaryAndCollections(trip) {
+    const sel = document.getElementById("diaryDay"); sel.innerHTML = trip.days.map(d => `<option value="${d.day}">${d.day}｜${d.date}</option>`).join(""); loadDiaryText();
+    document.getElementById("collectionList").innerHTML = trip.collections.length ? trip.collections.map((c, i) => `<p style="margin:6px 0;padding:8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;"><span><b>${esc(c.code)}</b>｜${esc(c.name)}<br><small style="color:var(--muted);">${esc(c.note)}</small></span><button class="btn danger xs" onclick="deleteCollection(${i})">刪除</button></p>`).join("") : `<p style="color:var(--muted);">尚未新增收藏紀錄。</p>`;
+  }
+  function loadDiaryText() { const t = getTrip(); if (!t) return; document.getElementById("diaryText").value = t.diaries[document.getElementById("diaryDay").value] || ""; }
+  function saveDiary() { const t = getTrip(); if (!t) return; t.diaries[document.getElementById("diaryDay").value] = document.getElementById("diaryText").value; saveState(); document.getElementById("diaryStatus").textContent = "已保存"; setTimeout(() => document.getElementById("diaryStatus").textContent = "", 2000); }
+  function saveCollection() { const t = getTrip(), code = document.getElementById("collectCode").value.trim(), name = document.getElementById("collectName").value.trim(), note = document.getElementById("collectNote").value.trim(); if (!code || !name) { alert("請填寫短編號與收藏名稱"); return; } t.collections.push({ code, name, note }); saveState(); ["collectCode","collectName","collectNote"].forEach(id => document.getElementById(id).value = ""); renderDiaryAndCollections(t); }
+  function deleteCollection(i) { const t = getTrip(); t.collections.splice(i, 1); saveState(); renderDiaryAndCollections(t); }
+  function renderTripManage() { document.getElementById("tripManageList").innerHTML = state.trips.length ? state.trips.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><span><b>${esc(t.title)}</b><br><small style="color:var(--muted);">${t.startDate}～${t.endDate}（${t.days.length} 天）</small></span><button class="btn danger xs" onclick="deleteTrip('${t.id}')">刪除</button></div>`).join("") : `<p class="smallnote">目前尚無任何旅程。</p>`; }
+
+  function parseCSV(text) {
+    const rows = []; let row = [], field = "", inQ = false; const clean = text.replace(/^\uFEFF/, "");
+    for (let i = 0; i < clean.length; i++) {
+      const c = clean[i];
+      if (c === '"') { if (inQ && clean[i+1] === '"') { field += '"'; i++; } else inQ = !inQ; }
+      else if (c === ',' && !inQ) { row.push(field); field = ""; }
+      else if ((c === '\n' || c === '\r') && !inQ) { if (c === '\r' && clean[i+1] === '\n') i++; row.push(field); if (row.some(x => x.trim() !== "")) rows.push(row); row = []; field = ""; }
+      else field += c;
+    }
+    row.push(field); if (row.some(x => x.trim() !== "")) rows.push(row); return rows;
+  }
+  async function loadSheetJS() {
+    if (window.XLSX) return true;
+    for (const src of ["https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js","https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"]) {
+      try { await new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); if (window.XLSX) return true; } catch(e){}
+    }
+    return false;
+  }
+  async function handleExpenseFile(file) {
+    const trip = getTrip(); if (!file || !trip) return;
+    try {
+      let rows;
+      if (/\.xlsx?$/i.test(file.name)) {
+        showMsg("importMsg", "正在載入 Excel 讀取元件…");
+        if (!await loadSheetJS()) throw new Error("無法載入 Excel 讀取元件（請確認網路，或改用 .csv）。");
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        const sheet = wb.Sheets["匯出_expenses"] || wb.Sheets[wb.SheetNames[0]];
+        rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: "" });
+      } else { rows = parseCSV(await file.text()); }
+      if (rows.length < 2) throw new Error("檔案沒有可讀取的資料列。");
+      const hdr = rows.shift().map(h => String(h ?? "").trim().replace(/^\uFEFF/, ""));
+      const idx = Object.fromEntries(hdr.map((h, i) => [h, i]));
+      const missing = HEADERS.filter(h => !(h in idx));
+      if (missing.length) throw new Error("缺少必要欄位：" + missing.join("、"));
+      const seen = new Set(trip.expenses.map(r => r.record_id)); let added = 0, skipped = 0;
+      for (const row of rows) {
+        const r = {}; HEADERS.forEach(h => r[h] = String(row[idx[h]] ?? "").trim());
+        if (!r.record_id || seen.has(r.record_id)) { skipped++; continue; }
+        r.day_code = r.day_code || derivePeriodForTrip(trip, r.date);
+        r.amount_original = num(r.amount_original); r.amount_jpy = num(r.amount_jpy);
+        r.exchange_rate = num(r.exchange_rate); r.amount_twd = num(r.amount_twd);
+        trip.expenses.push(r); seen.add(r.record_id); added++;
+      }
+      saveState(); renderStats(trip); renderSpreads(trip);
+      showMsg("importMsg", `匯入成功！新增 ${added} 筆；略過空白或重複資料 ${skipped} 筆。`);
+    } catch (e) { showMsg("importMsg", "匯入失敗：" + (e.message || String(e)), true); }
+  }
+  document.getElementById("expenseFileInput").addEventListener("change", e => { handleExpenseFile(e.target.files[0]); e.target.value = ""; });
+  function exportTripExpenseCSV() {
+    const trip = getTrip(); if (!trip || !trip.expenses.length) { alert("本趟目前沒有記帳資料。"); return; }
+    const lines = [HEADERS.join(",")];
+    for (const r of trip.expenses) lines.push(HEADERS.map(h => '"' + String(r[h] ?? "").replace(/"/g, '""') + '"').join(","));
+    downloadBlob("\uFEFF" + lines.join("\r\n"), `${trip.title}_expenses.csv`, "text/csv;charset=utf-8");
+  }
+  function clearTripExpenses() { const trip = getTrip(); if (!trip || !confirm("確定清除本趟旅程的所有記帳資料？")) return; trip.expenses = []; saveState(); renderStats(trip); renderSpreads(trip); showMsg("importMsg", "已清除本趟記帳資料。"); }
+
+  function exportFullBackup() {
+    if (!state.trips.length) { alert("目前沒有任何旅程可以備份。"); return; }
+    downloadBlob(JSON.stringify({ version: "4.0", type: "full_backup", exportedAt: new Date().toISOString(), data: state }, null, 2), `${state.centerName}_完整備份_${dateAddDays(new Date().toISOString().slice(0,10),0)}.json`, "application/json");
+    showMsg("backupMsg", "已匯出全部備份檔 (.json)！");
+  }
+  function exportShareTemplate() {
+    const trip = getTrip(); if (!trip) { alert("請先翻開一趟旅程，再匯出純行程模板。"); return; }
+    const cleanTrip = { ...trip, id: "trip_" + Date.now(), expenses: [], diaries: {}, collections: [], coverPhoto: "", backPhoto: "", epilogueText: "", days: trip.days.map(d => ({ ...d, photos: [] })) };
+    downloadBlob(JSON.stringify({ version: "4.0", type: "share_template", exportedAt: new Date().toISOString(), trip: cleanTrip }, null, 2), `${trip.title}_純行程分享檔.json`, "application/json");
+    showMsg("backupMsg", "已匯出「純行程分享檔」！（已自動移除記帳、日記、收藏與照片）");
+  }
+  function importFullBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed.type === "share_template" && parsed.trip) {
+          parsed.trip.id = "trip_" + Date.now(); state.trips.push(parsed.trip); state.activeTripId = parsed.trip.id;
+          saveState(); renderBookshelf(); closeModal("backupModal"); toast(`已匯入「${parsed.trip.title}」！`); return;
+        }
+        const imported = parsed.data || parsed;
+        if (!Array.isArray(imported.trips)) throw new Error("備份檔格式不正確。");
+        state = imported; if (!state.centerName) state.centerName = "Judy's 拾光旅冊";
+        if (!state.activeTripId && state.trips.length) state.activeTripId = state.trips[0].id;
+        saveState(); renderBookshelf(); closeModal("backupModal"); toast(`還原成功！共載入 ${state.trips.length} 趟旅程。`);
+      } catch (err) { alert("還原失敗：" + (err.message || String(err))); }
+    };
+    reader.readAsText(file, "UTF-8");
+  }
+  function downloadBlob(content, filename, type) {
+    const blob = new Blob([content], { type }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  renderBookshelf();
+</script>
+</body>
+</html>
