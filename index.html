@@ -300,7 +300,7 @@
       <div class="brandmark">旅</div>
       <div>
         <div class="brandname" id="centerNameDisplay">Judy's 拾光旅冊</div>
-        <div class="brandtag">A JOURNAL OF JOURNEYS · V4.2</div>
+        <div class="brandtag">A JOURNAL OF JOURNEYS · V4.2.1</div>
       </div>
     </div>
     <div class="topright">
@@ -1224,7 +1224,7 @@
       return `<div class="df-card"><div class="df-head"><span>${d.day}</span><span>${d.date.slice(5)} (${weekdayZh(d.date)})</span></div><div class="df-title">${esc(d.title||"待規劃")}</div><div class="df-stay">🛏 ${esc(d.stay||"—")}</div><div class="df-sum">${esc(sum||"尚未填寫細節")}</div></div>`;
     }).join("");
     document.getElementById("overviewRows").innerHTML = trip.days.map(d => {
-      const sum = (d.schedule||[]).map(r=>r.activity).filter(Boolean).slice(0,4).join(" → ");
+      const sum = (d.schedule||[]).map(r=>r.activity).filter(Boolean).join(" → ");
       return `<tr><td><b>${d.day}</b></td><td>${d.date} (${weekdayZh(d.date)})</td><td>${esc(d.weatherCity||"—")}</td><td>${esc(d.title)}</td><td>${esc(d.stay)}</td><td>${esc(sum||"—")}</td></tr>`;
     }).join("");
   }
