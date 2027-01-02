@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f4f0e7" />
-  <title>Judy's 拾光旅冊｜行旅誌 V4.2.2 手機完美排版版</title>
+  <title>Judy's 拾光旅冊｜行旅誌 V4.2.3 手機完美排版版</title>
   <style>
     :root {
       --paper: #f4f0e7;
@@ -136,11 +136,13 @@
     }
     .flow-img-slot img { max-width: 100%; max-height: 360px; object-fit: cover; border: 1px solid var(--line); cursor: pointer; }
     .day-flow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-    .df-card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--green); padding: 10px 12px; font-size: 12px; }
+    .df-card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--green); padding: 10px 12px; font-size: 12px; cursor: pointer; transition: 0.15s; }
+    .df-card:hover { border-color: var(--rust); transform: translateY(-1px); }
     .df-card .df-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--rust); font-size: 12px; margin-bottom: 4px; }
     .df-card .df-title { font-family: Georgia, "Noto Serif TC", serif; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
     .df-card .df-stay { font-size: 11px; color: var(--green); margin-bottom: 5px; }
     .df-card .df-sum { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .df-card .df-edit-hint { font-size: 10px; color: #9aa29d; margin-top: 6px; text-align: right; }
 
     /* ChicTrip 風格手機卡片時間軸 */
     .view-switch-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -311,7 +313,7 @@
       <div class="brandmark">旅</div>
       <div>
         <div class="brandname" id="centerNameDisplay">Judy's 拾光旅冊</div>
-        <div class="brandtag">A JOURNAL OF JOURNEYS · V4.2.2</div>
+        <div class="brandtag">A JOURNAL OF JOURNEYS · V4.2.3</div>
       </div>
     </div>
     <div class="topright">
@@ -389,7 +391,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <div>
             <h3 style="margin:0;">全行程鳥瞰總表 & 視覺流程圖</h3>
-            <p class="smallnote" style="margin:2px 0 0;">右側卡片自動依 D1～Dn 行程產生；左側可放 AI 手繪動線圖或實拍地圖。</p>
+            <p class="smallnote" style="margin:2px 0 0;">右側卡片<b>點擊即可直接修改簡短摘要</b>（留白則自動抓前 3 筆行程）；左側可放 AI 手繪動線圖或實拍地圖。</p>
           </div>
           <label class="file-btn secondary small">
             ＋ 上傳鳥瞰動線插畫 / 地圖
@@ -654,7 +656,7 @@
   </div>
 </div>
 
-<!-- 彈窗：編輯單日行程（新增天氣查詢城市欄位） -->
+<!-- 彈窗：編輯單日行程（新增天氣查詢城市欄位＋鳥瞰簡短摘要欄位） -->
 <div id="dayModal" class="modal-bg">
   <div class="modal-box">
     <h3 id="dayModalTitle">編輯單日行程</h3>
@@ -667,6 +669,8 @@
       <div><label class="field">當天短詩 / 引文（選填）</label><input type="text" id="dQuote" /></div>
       <div><label class="field">天氣查詢城市（如：名古屋、高山、白川鄉、下呂）</label><input type="text" id="dWeatherCity" placeholder="填城市名即可自動抓 Open-Meteo 預報" /></div>
     </div>
+    <label class="field">鳥瞰卡片簡短摘要（選填，留白則自動抓前 3 筆行程）</label>
+    <input type="text" id="dSummary" placeholder="例如：名古屋 → JR飛驒號 → 高山寄包 → 飛驒古川 → 三町古街／丸明" />
     <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;">
       <strong style="font-size:13px;">行程明細（時間 ｜ 交通 ｜ 行程 ｜ 特別說明）</strong>
       <button type="button" class="btn secondary small" onclick="addEditorRow()">＋ 新增一列</button>
@@ -806,7 +810,6 @@
     { cat:"結帳付款", zh:"請問可以刷信用卡（或 IC 卡）嗎？", jp:"クレジットカード（またはICカード）は使えますか？" }
   ];
 
-  // 常用日本城市經緯度快取（避免重複查詢，其他城市會自動呼叫 Open-Meteo Geocoding）
   const CITY_COORDS = {
     "名古屋": [35.1815, 136.9066], "Nagoya": [35.1815, 136.9066],
     "高山": [36.1461, 137.2522], "Takayama": [36.1461, 137.2522],
@@ -871,7 +874,6 @@
   function showMsg(elId, text, isErr = false) { const el = document.getElementById(elId); el.textContent = text; el.className = "status-msg show" + (isErr ? " err" : ""); }
   function zoomImage(src, caption = "") { document.getElementById("zoomImg").src = src; document.getElementById("zoomCaption").textContent = caption; document.getElementById("imgZoomModal").classList.add("open"); }
 
-  /* Open-Meteo 天氣查詢（免 Key、免費、支援 16 天內預報） */
   async function getCityCoords(city) {
     if (!city) return null;
     if (CITY_COORDS[city]) return CITY_COORDS[city];
@@ -986,6 +988,7 @@
       out.push({
         day: code, date: dt, title: prev.title || "", quote: prev.quote || "", stay: prev.stay || "",
         weatherCity: prev.weatherCity || "",
+        summary: prev.summary || "",
         schedule: Array.isArray(prev.schedule) ? prev.schedule : [],
         photos: Array.isArray(prev.photos) ? prev.photos : [],
         mapIds: Array.isArray(prev.mapIds) ? prev.mapIds : [],
@@ -1000,7 +1003,7 @@
   function renderBrand() {
     document.getElementById("centerNameDisplay").textContent = state.centerName;
     document.getElementById("footerBrand").textContent = `${state.centerName} · A JOURNAL OF JOURNEYS`;
-    document.title = `${state.centerName}｜行旅誌 V4.2`;
+    document.title = `${state.centerName}｜行旅誌 V4.2.3`;
   }
 
   function renderBookshelf() {
@@ -1021,7 +1024,7 @@
             ${t.coverPhoto ? `<img src="${t.coverPhoto}" alt="${esc(t.title)}" />` : ""}
           </div>
           <div class="tripbody">
-            <div class="trip-status">${status}　／　${t.days.length} DAYS · ${Math.max(0, t.days.length-1)} NIGHTS</div>
+            <div class="trip-status">${status} ／ ${t.days.length} DAYS · ${Math.max(0, t.days.length-1)} NIGHTS</div>
             <h3>${esc(t.title)}</h3>
             <p>${esc(t.subtitle || t.companions || "點擊翻開，繼續書寫這段旅程。")}</p>
             <div class="tripfoot">
@@ -1218,24 +1221,38 @@
   function togglePhotoSelect(di, pid) { const t = getTrip(), p = (t.days[di].photos||[]).find(x=>x.id===pid); if (p) { p.selected = !p.selected; saveState(); renderSpreads(t); } }
   function deletePhoto(di, pid) { const t = getTrip(); t.days[di].photos = (t.days[di].photos||[]).filter(x=>x.id!==pid); saveState(); renderSpreads(t); }
 
-  /* 鳥瞰總表 & 流程圖 */
+  /* 鳥瞰總表 & 流程圖（V4.2.3 支援點擊直接編輯簡短摘要） */
   async function uploadOverviewImage(file) {
     const t = getTrip(); if (!t || !file) return;
     try { t.overviewImage = await compressImage(file, 1200, 0.78); saveState(); renderOverview(t); toast("已更新鳥瞰頁動線圖！"); }
     catch(e) { alert("上傳失敗：" + e.message); }
   }
   function clearOverviewImage() { const t = getTrip(); t.overviewImage = ""; saveState(); renderOverview(t); }
+  function editBirdseyeSummary(dayIdx) {
+    const t = getTrip(); if (!t) return;
+    const d = t.days[dayIdx]; if (!d) return;
+    const fallback = (d.schedule||[]).map(r=>r.activity).filter(Boolean).slice(0,3).join(" → ");
+    const next = prompt(`編輯 ${d.day} 鳥瞰卡片簡短摘要（留白則自動抓前 3 筆行程）：`, (d.summary && d.summary.trim()) ? d.summary : fallback);
+    if (next === null) return;
+    d.summary = next.trim();
+    saveState(); renderOverview(t);
+    toast(`已更新 ${d.day} 鳥瞰摘要`);
+  }
   function renderOverview(trip) {
     const slot = document.getElementById("overviewImgSlot");
     slot.innerHTML = trip.overviewImage
       ? `<img src="${trip.overviewImage}" onclick="zoomImage('${trip.overviewImage}','全行程動線圖')" /><button class="btn danger xs" onclick="clearOverviewImage()">移除圖片</button>`
       : `<div class="smallnote">尚未上傳鳥瞰動線插畫／地圖<br>（可將 AI 手繪路線圖或 Google 地圖截圖放進這裡）</div>`;
-    document.getElementById("overviewFlowCards").innerHTML = trip.days.map(d => {
-      const sum = (d.schedule||[]).map(r=>r.activity).filter(Boolean).slice(0,3).join(" → ");
-      return `<div class="df-card"><div class="df-head"><span>${d.day}</span><span>${d.date.slice(5)} (${weekdayZh(d.date)})</span></div><div class="df-title">${esc(d.title||"待規劃")}</div><div class="df-stay">🛏 ${esc(d.stay||"—")}</div><div class="df-sum">${esc(sum||"尚未填寫細節")}</div></div>`;
+    document.getElementById("overviewFlowCards").innerHTML = trip.days.map((d, i) => {
+      const sum = (d.summary && d.summary.trim())
+        ? d.summary.trim()
+        : (d.schedule||[]).map(r=>r.activity).filter(Boolean).slice(0,3).join(" → ");
+      return `<div class="df-card" onclick="editBirdseyeSummary(${i})" title="點擊直接編輯摘要"><div class="df-head"><span>${d.day}</span><span>${d.date.slice(5)} (${weekdayZh(d.date)})</span></div><div class="df-title">${esc(d.title||"待規劃")}</div><div class="df-stay">🛏 ${esc(d.stay||"—")}</div><div class="df-sum">${esc(sum||"尚未填寫細節")}</div><div class="df-edit-hint">✎ 點擊修改摘要</div></div>`;
     }).join("");
     document.getElementById("overviewRows").innerHTML = trip.days.map(d => {
-      const sum = (d.schedule||[]).map(r=>r.activity).filter(Boolean).join(" → ");
+      const sum = (d.summary && d.summary.trim())
+        ? d.summary.trim()
+        : (d.schedule||[]).map(r=>r.activity).filter(Boolean).join(" → ");
       return `<tr><td><b>${d.day}</b></td><td>${d.date} (${weekdayZh(d.date)})</td><td>${esc(d.weatherCity||"—")}</td><td>${esc(d.title)}</td><td>${esc(d.stay)}</td><td>${esc(sum||"—")}</td></tr>`;
     }).join("");
   }
@@ -1460,6 +1477,7 @@
     document.getElementById("dIdx").value = idx; document.getElementById("dayModalTitle").textContent = `編輯 ${d.day}｜${d.date}（${weekdayZh(d.date)}）`;
     document.getElementById("dTitle").value = d.title; document.getElementById("dQuote").value = d.quote||""; document.getElementById("dStay").value = d.stay;
     document.getElementById("dWeatherCity").value = d.weatherCity||"";
+    document.getElementById("dSummary").value = d.summary||"";
     document.getElementById("dSpecial").value = d.special||""; document.getElementById("dFood").value = d.food||"";
     document.getElementById("dRec").value = d.rec||""; document.getElementById("dChallenge").value = d.challenge||"";
     document.getElementById("dTicket").value = d.ticketHint||""; document.getElementById("dStampTitle").value = d.stampTitle||"";
@@ -1473,6 +1491,7 @@
     const t = getTrip(), d = t.days[Number(document.getElementById("dIdx").value)];
     d.title = document.getElementById("dTitle").value.trim(); d.quote = document.getElementById("dQuote").value.trim();
     d.stay = document.getElementById("dStay").value.trim(); d.weatherCity = document.getElementById("dWeatherCity").value.trim();
+    d.summary = document.getElementById("dSummary").value.trim();
     d.special = document.getElementById("dSpecial").value.trim(); d.food = document.getElementById("dFood").value.trim();
     d.rec = document.getElementById("dRec").value.trim(); d.challenge = document.getElementById("dChallenge").value.trim();
     d.ticketHint = document.getElementById("dTicket").value.trim()||"黏貼區：車票 / 門票票根";
@@ -1515,7 +1534,7 @@
         return diff >= 0 ? `<b>${esc(p)}</b> 應收回 <b style="color:var(--green);">${fmtTwd(diff)}</b>` : `<b>${esc(p)}</b> 應補出 <b style="color:var(--rust);">${fmtTwd(-diff)}</b>`;
       });
       settleBox.classList.remove("hidden");
-      settleBox.innerHTML = `<strong>⚖️ 自動分帳試算（${payers.length} 人均攤${excl?"，已排除代購":""}）</strong><br>每人平均應攤：<b>${fmtTwd(avg)}</b>｜${lines.join("　／　")}`;
+      settleBox.innerHTML = `<strong>⚖️ 自動分帳試算（${payers.length} 人均攤${excl?"，已排除代購":""}）</strong><br>每人平均應攤：<b>${fmtTwd(avg)}</b>｜${lines.join(" ／ ")}`;
     } else { settleBox.classList.add("hidden"); }
 
     const periods = ["行前", ...trip.days.map(d=>d.day), "回國後"];
@@ -1572,16 +1591,16 @@
   function exportTripExpenseCSV() { const t=getTrip(); if(!t||!t.expenses.length){alert("無記帳資料");return;} const lines=[HEADERS.join(",")]; t.expenses.forEach(r=>lines.push(HEADERS.map(h=>'"'+String(r[h]??"").replace(/"/g,'""')+'"').join(","))); downloadBlob("\uFEFF"+lines.join("\r\n"), `${t.title}_expenses_${todayCompact()}.csv`, "text/csv;charset=utf-8"); }
   function clearTripExpenses() { const t=getTrip(); if(!t||!confirm("確定清除本趟記帳？"))return; t.expenses=[]; saveState(); renderStats(t); renderSpreads(t); }
 
-  /* 3 選 1 防呆匯入 + 補丁合併（含 docs 重要資訊整理區 + 天氣城市） */
+  /* 3 選 1 防呆匯入 + 補丁合併（含 docs 重要資訊整理區 + 天氣城市 + 鳥瞰摘要） */
   function exportFullBackup() {
     if (!state.trips.length) { alert("目前無旅程可備份。"); return; }
-    downloadBlob(JSON.stringify({ version:"4.2", type:"full_backup", exportedAt:new Date().toISOString(), data:state }, null, 2), `00_拾光旅冊_總備份_${todayCompact()}.json`, "application/json");
+    downloadBlob(JSON.stringify({ version:"4.2.3", type:"full_backup", exportedAt:new Date().toISOString(), data:state }, null, 2), `00_拾光旅冊_總備份_${todayCompact()}.json`, "application/json");
     showMsg("backupMsg", "已匯出總備份檔！");
   }
   function exportShareTemplate() {
     const t = getTrip(); if (!t) { alert("請先打開一趟旅程。"); return; }
     const clean = { ...t, id:"trip_"+Date.now(), expenses:[], diaries:{}, collections:[], coverPhoto:"", backPhoto:"", overviewImage:"", days:t.days.map(d=>({...d,photos:[]})) };
-    downloadBlob(JSON.stringify({ version:"4.2", type:"share_template", exportedAt:new Date().toISOString(), trip:clean }, null, 2), `旅程_${t.title}_${todayCompact()}.json`, "application/json");
+    downloadBlob(JSON.stringify({ version:"4.2.3", type:"share_template", exportedAt:new Date().toISOString(), trip:clean }, null, 2), `旅程_${t.title}_${todayCompact()}.json`, "application/json");
     showMsg("backupMsg", "已匯出純行程分享檔！");
   }
   function prepareImportJson(file) {
@@ -1612,6 +1631,7 @@
       if (target) {
         if (pd.title && !target.title) target.title = pd.title;
         if (pd.weatherCity) target.weatherCity = pd.weatherCity;
+        if (typeof pd.summary === "string") target.summary = pd.summary;
         if (pd.food) target.food = pd.food;
         if (Array.isArray(pd.schedule) && pd.schedule.length) target.schedule = pd.schedule;
       }
@@ -1638,7 +1658,7 @@
     }
   }
   function copyAiPrompt() {
-    copyText(`請用我的《行旅誌 V4.2》補丁 JSON 格式輸出，外層為 {"type":"patch","patch":{"docs":[{"title":"","category":"","note":"","url":"","days":["D1"]}],"foodGuide":[{"day":"D1","slot":"晚餐","name":"","jpQuery":"","note":"","url":""}],"links":[{"title":"","url":"","desc":"","days":["D1"]}],"days":[{"day":"D1","weatherCity":"名古屋"}]}}，只輸出合法 JSON。`);
+    copyText(`請用我的《行旅誌 V4.2.3》補丁 JSON 格式輸出，外層為 {"type":"patch","patch":{"docs":[{"title":"","category":"","note":"","url":"","days":["D1"]}],"foodGuide":[{"day":"D1","slot":"晚餐","name":"","jpQuery":"","note":"","url":""}],"links":[{"title":"","url":"","desc":"","days":["D1"]}],"days":[{"day":"D1","weatherCity":"名古屋","summary":"鳥瞰卡片簡短摘要"}]}}，只輸出合法 JSON。`);
   }
   function importFromAiBox() {
     const t = getTrip(); if (!t) { alert("請先打開一趟要匯入的旅程！"); return; }
@@ -1659,13 +1679,12 @@
     const tocItems = [
       `<li><span>全行程鳥瞰總表</span><span>OVERVIEW</span></li>`,
       ...(t.docs.length ? [`<li><span>重要資訊整理區（退稅 / 航安 / 憑證）</span><span>INFO</span></li>`] : []),
-      ...t.days.map(d=>`<li><span>${d.day}｜${d.date}　${esc(d.title||"")}</span><span>${d.day}</span></li>`),
+      ...t.days.map(d=>`<li><span>${d.day}｜${d.date} ${esc(d.title||"")}</span><span>${d.day}</span></li>`),
       ...(t.maps.length ? [`<li><span>公用地圖與交通時刻表</span><span>MAPS</span></li>`] : []),
       `<li><span>自由蓋章頁（到此一遊）</span><span>STAMPS</span></li>`,
       `<li><span>${esc(t.epilogueTitle||"跋")}</span><span>END</span></li>`
     ].join("");
 
-    // 1. 封面 + 目錄
     let html = `<div class="p-spread">
       <div class="p-page p-left p-cover">
         <div style="font-size:11px;color:#77817c;">${esc(state.centerName)}</div>
@@ -1680,7 +1699,6 @@
       </div>
     </div>`;
 
-    // 2. 鳥瞰總表 + 重要資訊
     const ovRows = t.days.map(d => `<tr><td><b>${d.day}</b></td><td>${d.date.slice(5)} (${weekdayZh(d.date)})</td><td>${esc(d.title||"")}</td><td>${esc(d.stay||"")}</td></tr>`).join("");
     const docCards = (t.docs||[]).slice(0, 6).map(dc => `<div class="p-note-card"><b>[${esc(dc.category||"未分類")}] ${esc(dc.title)}</b><div style="white-space:pre-wrap;margin-top:2px;">${esc(dc.note)}</div></div>`).join("");
     html += `<div class="p-spread">
@@ -1695,7 +1713,6 @@
       </div>
     </div>`;
 
-    // 3. 每日 A5 跨頁
     t.days.forEach(d => {
       const rows = (d.schedule||[]).map(r=>`<tr><td style="width:17%;font-weight:600;">${esc(r.time)}</td><td style="width:21%;">${esc(r.transport)}</td><td style="width:34%;">${esc(r.activity)}</td><td style="width:28%;">${esc(r.note)}</td></tr>`).join("");
       const selPhotos = (d.photos||[]).filter(p=>p.selected);
@@ -1719,7 +1736,6 @@
       </div>`;
     });
 
-    // 4. 公用地圖頁（若有）
     for (let i = 0; i < t.maps.length; i += 2) {
       const m1 = t.maps[i], m2 = t.maps[i+1];
       html += `<div class="p-spread">
@@ -1728,13 +1744,11 @@
       </div>`;
     }
 
-    // 5. 自由蓋章頁（加贈 2 頁）
     html += `<div class="p-spread">
       <div class="p-page p-left"><div style="font-size:11px;color:#657b69;font-weight:700;margin-bottom:6px;">到此一遊｜自由蓋章頁</div><div style="flex:1;border:1.5px dashed #b9b0a2;"></div></div>
       <div class="p-page"><div style="font-size:11px;color:#b66e55;font-weight:700;margin-bottom:6px;">貼貼黏黏｜自由票券頁</div><div style="flex:1;border:1.5px dashed #b9b0a2;"></div></div>
     </div>`;
 
-    // 6. 跋（後記）+ 封底
     html += `<div class="p-spread">
       <div class="p-page p-left">
         <h2 style="font-family:Georgia,'Noto Serif TC',serif;font-size:18px;border-bottom:1.5px solid #657b69;padding-bottom:4px;">${esc(t.epilogueTitle||"跋")}</h2>
